@@ -198,6 +198,15 @@ footer p{margin:4px 0;color:var(--ink2);font-size:14px}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 
+@media (max-width:640px){.top .row{flex-wrap:nowrap;gap:8px}.brand b{font-size:21px;white-space:nowrap}.top .btn{white-space:nowrap;padding-inline:9px;font-size:13px}.top .btn.ghost.sm{padding-inline:8px}.top .row{min-width:0}.brand{min-width:0}}
+.pm{position:relative}.avt{width:42px;height:42px;border-radius:50%;border:2px solid var(--citron);background:var(--primary);color:var(--on-primary);font:700 18px var(--f-body);cursor:pointer;display:grid;place-items:center;padding:0}
+.avt:hover{background:var(--primary-h)}
+.pmenu{position:absolute;top:calc(100% + 8px);left:0;z-index:70;min-width:236px;max-width:86vw;background:var(--surface);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);padding:6px;display:grid;gap:2px}
+.pmenu[hidden]{display:none}
+.pmh{padding:10px 12px;border-bottom:1px solid var(--line);margin-bottom:4px;display:grid;gap:2px}.pmh span{color:var(--ink2);font-size:13px;overflow-wrap:anywhere}
+.pmenu a,.pmenu button{display:flex;align-items:center;gap:9px;width:100%;text-align:start;border:0;background:transparent;color:var(--ink);padding:10px 12px;border-radius:9px;cursor:pointer;font-size:15px;text-decoration:none}
+.pmenu a:hover,.pmenu button:hover:not([disabled]){background:var(--surface2)}
+.pmenu button[disabled]{color:var(--ink2);cursor:default;opacity:.8}.pmenu small{margin-inline-start:auto;background:var(--tint);color:var(--link);border-radius:999px;padding:0 9px;font-size:12px}
 .btn.wa{background:#25D366;color:#0A2E16;border-color:#25D366}.btn.wa:hover{background:#1FB958}
 
 .spons{display:grid;place-items:center;height:44px;background:var(--tint);color:var(--primary);border-bottom:1px solid var(--line);font-weight:700;letter-spacing:.12em;text-decoration:none;font-family:var(--f-disp)}
@@ -364,8 +373,13 @@ function route(){const h=location.hash.slice(1)||'home',m=h.match(/^(listing|edi
 function toast(m){const t=$('#toast');t.innerHTML=`<span>${esc(m)}</span>`;clearTimeout(toast.t);toast.t=setTimeout(()=>t.innerHTML='',3200)}
 function renderHeader(){
   $('#hdr').innerHTML=`<a class="brand" href="#home" aria-label="سوق وناس، الصفحة الرئيسية"><span class="mark"></span><b>سوق وناس</b></a><span class="sp"></span>`+
-  (S.user?`<span class="who">${ic('user')} ${esc(S.user.name)}</span><button class="btn ghost sm" data-mode2="newpw">كلمة المرور</button><button class="btn ghost sm" data-act="logout">خروج</button>`:`<button class="btn ghost sm" data-act="login">تسجيل الدخول</button>`)+
-  `<a class="btn cit" href="#add">${ic('plus')} أضف إعلانك</a>`;
+  `<a class="btn cit" href="#add">${ic('plus')} أضف إعلانك</a>`+
+  (S.user?`<div class="pm"><button class="avt" id="pbtn" type="button" aria-haspopup="true" aria-expanded="false" aria-label="حسابي">${esc((S.user.name||'؟').trim().charAt(0).toUpperCase())}</button>
+<div class="pmenu" id="pmenu" hidden><div class="pmh"><b>${esc(S.user.name)}</b><span dir="ltr">${esc(S.user.email||'')}</span></div>
+<a href="#mine">${ic('user')} إعلاناتي</a>${S.user.staff?`<a href="#admin">${ic('shield')} لوحة الإدارة</a>`:''}
+<button type="button" data-mode2="newpw">${ic('lock')} تغيير كلمة المرور</button>
+<button type="button" disabled>${ic('clock')} الدفع والفواتير <small>قريبًا</small></button>
+<button type="button" data-act="logout">${ic('out')} تسجيل الخروج</button></div></div>`:`<button class="btn ghost sm" data-act="login">تسجيل الدخول</button>`);
   const r=route().n,it=[['home','العقارات'],['mine','إعلاناتي']];if(S.user&&S.user.staff)it.push(['admin','لوحة الإدارة']);
   $('#nav').innerHTML=it.map(([k,t])=>`<a href="#${k}" ${(r===k||(k==='home'&&r==='listing'))?'aria-current="page"':''}>${t}</a>`).join('');
 }
@@ -750,6 +764,7 @@ const A={
 document.addEventListener('click',e=>{
   const c=s=>e.target.closest(s);let el;
   if(e.target.id==='mod'){closeOv();return}
+  {const pb=c('#pbtn'),pm=$('#pmenu');if(pb&&pm){pm.hidden=!pm.hidden;pb.setAttribute('aria-expanded',String(!pm.hidden));return}if(pm&&!pm.hidden)pm.hidden=true}
   if(el=c('#termsOk')){store.set('terms_ok',TERMS_V);$('#terms').hidden=true;if(S.user)recordTerms();return}
   if(el=c('[data-mode2]')){openLogin('newpw','');return}
   if(el=c('[data-mode]')){const em=$('#l-email');if(em)S.login.email=em.value;openLogin(el.dataset.mode,'');return}
@@ -771,7 +786,7 @@ document.addEventListener('click',e=>{
   if(el=c('[data-act]')){const f=A[el.dataset.act];if(f)f(el.dataset.id);return}
 });
 document.addEventListener('keydown',e=>{
-  if(e.key==='Escape'&&$('#mod'))closeOv();
+  if(e.key==='Escape'){if($('#mod'))closeOv();const pm=$('#pmenu');if(pm)pm.hidden=true}
   if(e.target.id==='gal'&&(e.key==='ArrowLeft'||e.key==='ArrowRight')){e.preventDefault();const b=$(e.key==='ArrowLeft'?'.gnav.n':'.gnav.p');if(b)b.click()}
 });
 document.addEventListener('input',e=>{const t=e.target;
