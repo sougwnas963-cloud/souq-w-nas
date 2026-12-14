@@ -343,7 +343,9 @@ function skyline(){
   return s+'</svg>';
 }
 const COLS='id,owner_id,advertiser_name,advertiser_kind,title,description,listing_type,property_type,province_id,area_text,district_id,price,currency,rent_period,size_m2,rooms,baths,floor,map_url,phone_verified,is_featured,status,published_at,expires_at,created_at,listing_media(kind,storage_path,url,position,duration_sec)';
-const cols=()=>S.user?COLS+',contact_phone,reject_reason':COLS;
+const cols=()=>S.user?COLS+',contact_phone,reject_reason'+(S.user.staff?',reviewed_at':''):COLS;
+const CODE=id=>'SW-'+id;
+const codeOf=t=>{t=String(t||'').trim();let m=t.match(/listing-(\d+)/i)||t.match(/^sw-?\s*(\d+)$/i);return m?+m[1]:null};
 const pubUrl=(b,p)=>sb.storage.from(b).getPublicUrl(p).data.publicUrl;
 function ytId(u){const m=String(u||'').match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|shorts\/|embed\/))([\w-]{11})/);return m?m[1]:null}
 function mapL(r){
@@ -352,7 +354,7 @@ function mapL(r){
   const photos=m.filter(x=>x.kind==='photo').map(x=>pubUrl('listing-photos',x.storage_path));
   const vids=m.filter(x=>x.kind==='video').map(x=>pubUrl('listing-videos',x.storage_path));
   const yts=m.filter(x=>x.kind==='youtube').map(x=>ytId(x.url)).filter(Boolean);
-  return {id:r.id,owner:r.owner_id,title:r.title,type:r.listing_type,prop:r.property_type,prov:r.province_id,area:r.area_text,dist:r.district_id,price:+r.price,cur:r.currency,per:r.rent_period,size:r.size_m2?+r.size_m2:null,rooms:r.rooms,baths:r.baths,floor:r.floor,desc:r.description||'',map:r.map_url,who:r.advertiser_name||'معلن',kind:r.advertiser_kind,ver:r.phone_verified,st:r.status,rsn:r.reject_reason||'',phone:r.contact_phone||null,age,exp:r.expires_at,photos,vids,yts,ph:photos.length,vd:vids.length+yts.length};
+  return {id:r.id,owner:r.owner_id,title:r.title,type:r.listing_type,prop:r.property_type,prov:r.province_id,area:r.area_text,dist:r.district_id,price:+r.price,cur:r.currency,per:r.rent_period,size:r.size_m2?+r.size_m2:null,rooms:r.rooms,baths:r.baths,floor:r.floor,desc:r.description||'',map:r.map_url,who:r.advertiser_name||'معلن',kind:r.advertiser_kind,ver:r.phone_verified,rev:!!r.reviewed_at,st:r.status,rsn:r.reject_reason||'',phone:r.contact_phone||null,age,exp:r.expires_at,photos,vids,yts,ph:photos.length,vd:vids.length+yts.length};
 }
 async function q(p){const {data,error}=await p;if(error)throw error;return data}
 async function loadSettings(){try{const d=await q(sb.from('settings').select('key,value'));const o=Object.fromEntries(d.map(x=>[x.key,x.value]));
@@ -365,6 +367,14 @@ async function fetchPending(){const d=await q(sb.from('listings').select(cols())
   const ids=[...new Set(lg.map(x=>x.actor_id).filter(Boolean))];let nm={};
   if(ids.length){const ps=await q(sb.from('profiles').select('id,full_name').in('id',ids));nm=Object.fromEntries(ps.map(p=>[p.id,p.full_name]))}
   S.log=lg.map(x=>({who:nm[x.actor_id]||'مدير',action:x.action,id:x.target_id,reason:x.details&&x.details.reason,at:x.created_at}))}
+async function fetchAdmin(){const f=S.af||(S.af={st:'all',rv:'all',q:''});
+  let qq=sb.from('listings').select(cols()).is('deleted_at',null);
+  if(f.st!=='all')qq=qq.eq('status',f.st);
+  if(f.rv==='no')qq=qq.is('reviewed_at',null);else if(f.rv==='yes')qq=qq.not('reviewed_at','is',null);
+  const id=f.q?(codeOf(f.q)||(/^\d+$/.test(f.q.trim())?+f.q.trim():null)):null;
+  if(f.q&&id===null){S.adm=[];return}
+  if(id!==null)qq=qq.eq('id',id);
+  const d=await q(qq.order('created_at',{ascending:false}).limit(200));S.adm=d.map(mapL)}
 async function fetchOne(id){const d=await q(sb.from('listings').select(cols()).eq('id',id).maybeSingle());S.one=d?mapL(d):null;S.oneId=id}
 async function fetchFavs(){if(!S.user){S.favs=new Set();return}try{const d=await q(sb.from('favorites').select('listing_id'));S.favs=new Set(d.map(x=>+x.listing_id))}catch(_){}}
 const priceH=l=>`${fmt(l.price)}<small>${CUR[l.cur]}${l.per?' / '+PER[l.per]:''}</small>`;
@@ -470,7 +480,7 @@ ${tot>1?`<button class="gnav p" data-g="-1" aria-label="السابق">${ic('cr')
 <div class="dsc"><h2>الوصف</h2><p>${esc(l.desc||'لم يكتب صاحب الإعلان وصفًا.')}</p><a href="${esc(mapLink)}" target="_blank" rel="noopener">${ic('out')} عرض الموقع على الخريطة</a></div>
 <aside class="side"><div class="box"><h3>صاحب الإعلان</h3><div class="meta" style="margin:0"><b style="color:var(--ink)">${esc(l.who)}</b><span class="pill mut">${l.kind==='agent'?'مكتب عقاري':'مالك'}</span>${l.ver?`<span class="vb">${ic('shield')}رقم مؤكد</span>`:''}</div>${phoneBox(l)}</div>
 <div class="box"><h3>نصائح لسلامتك</h3><ul class="tips"><li>شاهد العقار بنفسك قبل أن تدفع أي مبلغ.</li><li>لا ترسل مالًا مقدمًا لشخص لم تقابله.</li><li>اطلب سند الملكية أو عقد الإيجار وتأكد منه.</li></ul></div>
-<div class="box"><div class="tbl" style="border:0;padding:0;display:block;background:none"><div><span>رقم الإعلان</span><b>${l.id}</b></div>${l.st==='published'?`<div><span>المدة المتبقية</span><b>${left(exp)}</b></div>`:''}</div>${mine?`<a class="btn ghost sm" style="margin-top:10px" href="#edit-${l.id}">تعديل الإعلان</a>`:`<button class="btn ghost sm" style="margin-top:10px" data-act="report">الإبلاغ عن الإعلان</button>`}</div></aside></div></div>`;
+<div class="box"><div class="tbl" style="border:0;padding:0;display:block;background:none"><div><span>رقم الإعلان</span><b dir="ltr">${CODE(l.id)}</b></div>${l.st==='published'?`<div><span>المدة المتبقية</span><b>${left(exp)}</b></div>`:''}</div><div class="rsn" style="margin-top:10px"><button class="btn sm" data-act="share" data-id="${l.id}">مشاركة الإعلان</button><button class="btn ghost sm" data-act="copycode" data-id="${l.id}">نسخ الرقم</button></div>${mine?`<a class="btn ghost sm" style="margin-top:10px" href="#edit-${l.id}">تعديل الإعلان</a>`:`<button class="btn ghost sm" style="margin-top:10px" data-act="report">الإبلاغ عن الإعلان</button>`}</div></aside></div></div>`;
 }
 function gate(t,sub){return `<div class="in page"><h1>${t}</h1><p class="hint" style="font-size:15px;margin:6px 0 16px">${sub}</p><button class="btn" data-act="login">تسجيل الدخول</button></div>`}
 const GATE_SUB='تستطيع تصفح الإعلانات بدون حساب. لنشر إعلان أو رؤية رقم الهاتف، سجّل دخولك أولًا.';
@@ -596,20 +606,25 @@ ${!S.loadedMine?`<div class="empty"><h3>جارٍ التحميل…</h3></div>`:l
 </div></div>`;
 }
 const REASONS=['الصور غير واضحة','معلومات ناقصة','إعلان مكرر','السعر غير منطقي','مخالف لشروط الاستخدام'];
-const ACT={approve_listing:'وافق على الإعلان',reject_listing:'رفض الإعلان',delete_listing:'حذف الإعلان'};
+const ACT={approve_listing:'وافق على الإعلان',reject_listing:'رفض الإعلان',delete_listing:'حذف الإعلان',set_status_pending:'أوقف نشر الإعلان',set_status_published:'نشر الإعلان',set_status_rejected:'رفض الإعلان'};
 const PERM_L={approve_listings:'مراجعة الإعلانات (قبول ورفض)',delete_listings:'حذف الإعلانات',manage_settings:'تغيير إعدادات الموقع',view_security:'عرض بيانات الأمان'};
 const mb=n=>(n/1048576).toFixed(n>1e8?0:1);
 function bar(used,max,label){const p=Math.min(100,used/max*100);return `<div class="sw" style="display:block"><div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap"><b>${label}</b><span class="hint">${mb(used)} من ${mb(max)} ميغابايت (${p.toFixed(1)}%)</span></div><div style="height:10px;border-radius:6px;background:var(--surface2);margin-top:8px;overflow:hidden"><div style="height:100%;width:${p}%;background:${p>80?'var(--bad)':'var(--primary)'}"></div></div></div>`}
 async function fetchUsers(){const d=await q(sb.rpc('admin_list_users'));S.users=d}
 async function fetchUsage(){const a=await q(sb.rpc('storage_usage'));S.usage={bytes:+a[0].bytes,files:+a[0].files};try{S.usage.db=+(await q(sb.rpc('db_usage')))}catch(_){S.usage.db=null}}
 function adminListings(){
-  const c=S.counts;
+  const c=S.counts;S.af=S.af||{st:'all',rv:'all',q:''};
   return `<div class="meta"><span class="pill warn">قيد المراجعة: ${S.pend.length}</span><span class="pill ok">منشورة: ${c.published??'…'}</span><span class="pill mut">منتهية: ${c.expired??'…'}</span><span class="pill bad">مرفوضة: ${c.rejected??'…'}</span></div>
-<div class="sech" style="margin-top:22px"><h2>إعلانات تنتظر المراجعة</h2></div>
-${!S.loadedAdmin?`<div class="empty"><h3>جارٍ التحميل…</h3></div>`:S.pend.length?S.pend.map(l=>{const ex=`<div class="meta"><span>${esc(l.who)}</span><span dir="ltr">${esc(l.phone||'')}</span><span>${l.ph} صور</span><span>${ago(l.age)}</span></div>`;
-  let a=B('approve',l.id,'موافقة','')+B('rej',l.id,'رفض','bad');
+<form id="af" class="rsn" style="margin-top:18px" role="search"><input class="inp" id="aq" type="search" dir="ltr" style="max-width:260px" placeholder="SW-12" aria-label="البحث برقم الإعلان" value="${esc(S.af.q)}"><button class="btn sm" type="submit">${ic('search')} بحث</button>${S.af.q?`<button class="btn sm ghost" type="button" data-af="q:">مسح</button>`:''}</form>
+<div class="mtabs" style="margin-top:10px">${[['all','الكل'],['pending','قيد المراجعة'],['published','منشورة'],['rejected','مرفوضة'],['expired','منتهية']].map(([k,n])=>`<button class="chip" data-af="st:${k}" aria-pressed="${S.af.st===k}">${n}</button>`).join('')}</div>
+<div class="mtabs" style="margin-top:6px">${[['all','كل الإعلانات'],['no','لم تُراجع'],['yes','تمت مراجعتها']].map(([k,n])=>`<button class="chip" data-af="rv:${k}" aria-pressed="${S.af.rv===k}">${n}</button>`).join('')}</div>
+${!S.loadedAdmin||S.adm==null?`<div class="empty"><h3>جارٍ التحميل…</h3></div>`:S.adm.length?S.adm.map(l=>{const ex=`<div class="meta"><span class="pill mut" dir="ltr">${CODE(l.id)}</span><span class="pill ${STAT[l.st][1]}">${STAT[l.st][0]}</span><span>${esc(l.who)}</span><span dir="ltr">${esc(l.phone||'')}</span><span>${l.ph} صور</span><span>${ago(l.age)}</span></div><label class="chk" style="margin:8px 0 0"><input type="checkbox" data-rv="${l.id}" ${l.rev?'checked':''}><span>تمت مراجعته</span></label>`;
+  let a='';
+  if(l.st==='pending')a=B('approve',l.id,'موافقة','')+B('rej',l.id,'رفض','bad');
+  else if(l.st==='published')a=B('unpub',l.id,'إيقاف النشر','')+B('rej',l.id,'رفض','bad');
+  else a=B('repubA',l.id,'إعادة نشر','');
   if(S.rej===l.id)a=`<div class="rsn"><select class="inp" id="rsn" aria-label="سبب الرفض" style="width:auto">${REASONS.map(r=>`<option>${r}</option>`).join('')}</select>${B('rejyes',l.id,'تأكيد الرفض','bad')}${B('rejno',l.id,'إلغاء')}</div>`;
-  return rowH(l,a,ex)}).join(''):`<div class="empty"><h3>لا توجد إعلانات تنتظر المراجعة</h3><p>ستظهر الإعلانات الجديدة هنا.</p></div>`}
+  return rowH(l,a,ex)}).join(''):`<div class="empty"><h3>لا توجد إعلانات</h3><p>غيّر الفلتر أو ابحث برقم آخر.</p></div>`}
 <div class="sech" style="margin-top:22px"><h2>آخر العمليات</h2></div>
 <ul class="log">${S.log.length?S.log.map(x=>`<li>${esc(x.who)}: ${esc(ACT[x.action]||x.action)} رقم ${esc(x.id)}${x.reason?` (${esc(x.reason)})`:''} · ${new Date(x.at).toLocaleString('ar-SY')}</li>`).join(''):'<li>لا توجد عمليات بعد.</li>'}</ul>`;
 }
@@ -715,7 +730,7 @@ async function loadFor(r){
     if(r.n==='home'&&!S.loaded){await fetchPublic();S.loaded=true;S.err=false;return true}
     if((r.n==='listing'||r.n==='edit')&&S.oneId!==r.id){S.loadedOne=false;await fetchOne(r.id);S.loadedOne=true;return true}
     if(r.n==='mine'&&S.user&&!S.loadedMine){await fetchMine();S.loadedMine=true;return true}
-    if(r.n==='admin'&&S.user&&S.user.staff&&!S.loadedAdmin){await fetchPending();S.loadedAdmin=true;return true}
+    if(r.n==='admin'&&S.user&&S.user.staff&&!S.loadedAdmin){await fetchPending();await fetchAdmin();S.loadedAdmin=true;return true}
   }catch(e){if(r.n==='home'){S.err=true}else toast(errMsg(e));return r.n==='home'}
   return false}
 function paint(r){
@@ -757,9 +772,17 @@ const A={
   async toggleuser(id){const u=S.users.find(x=>x.id===id);run(sb.rpc('admin_update_user',{p_id:id,p_active:!u.is_active,p_perms:u.role==='staff'?(u.perms||[]):null}).then(r=>{if(r.error)throw r.error}),u.is_active?'تم إيقاف الحساب.':'تم تفعيل الحساب.',async()=>{await fetchUsers();renderAdmin()})},
   saveuser(id){const u=S.users.find(x=>x.id===id),perms=$$(`[data-pm="${id}"]:checked`).map(x=>x.value);run(sb.rpc('admin_update_user',{p_id:id,p_active:u.is_active,p_perms:perms}).then(r=>{if(r.error)throw r.error}),'تم حفظ الصلاحيات.',async()=>{await fetchUsers();renderAdmin()})},
   saveset(k){const v=+$('#st-'+k).value;run(sb.rpc('admin_set_setting',{p_key:k,p_value:v}).then(r=>{if(r.error)throw r.error}),'تم حفظ الإعداد.',async()=>{await loadSettings();renderAdmin()})},
-  approve(id){run(sb.rpc('approve_listing',{p_id:+id}).then(r=>{if(r.error)throw r.error}),'تمت الموافقة على الإعلان.',async()=>{await fetchPending();S.pub=[];S.loaded=false;renderAdmin()})},
+  approve(id){A.setst(id,'published','تمت الموافقة على الإعلان.')},
+  unpub(id){A.setst(id,'pending','أُوقف نشر الإعلان وعاد إلى المراجعة.')},
+  repubA(id){A.setst(id,'published','أُعيد نشر الإعلان.')},
+  setst(id,st,msg,rsn){run(sb.rpc('admin_set_status',{p_id:+id,p_status:st,p_reason:rsn||null}).then(r=>{if(r.error)throw r.error}),msg,async()=>{await fetchPending();await fetchAdmin();S.pub=[];S.loaded=false;renderAdmin()})},
+  share(id){const url=location.origin+location.pathname+'#listing-'+id,l=(S.one&&S.one.id===+id)?S.one:null;
+    if(navigator.share){navigator.share({title:l?l.title:'إعلان في سوق وناس',url}).catch(()=>{});return}
+    const done=()=>toast('تم نسخ رابط الإعلان.');
+    if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(url).then(done,()=>toast(url));else toast(url)},
+  copycode(id){const t=CODE(id);if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(()=>toast('تم نسخ رقم الإعلان.'),()=>toast(t));else toast(t)},
   rej(id){S.rej=+id;renderAdmin()},rejno(){S.rej=null;renderAdmin()},
-  rejyes(id){const r=$('#rsn').value;S.rej=null;run(sb.rpc('reject_listing',{p_id:+id,p_reason:r}).then(x=>{if(x.error)throw x.error}),'تم رفض الإعلان.',async()=>{await fetchPending();renderAdmin()})}
+  rejyes(id){const r=$('#rsn').value;S.rej=null;A.setst(id,'rejected','تم رفض الإعلان.',r)}
 };
 document.addEventListener('click',e=>{
   const c=s=>e.target.closest(s);let el;
@@ -776,6 +799,7 @@ document.addEventListener('click',e=>{
     (has?sb.from('favorites').delete().eq('user_id',S.user.id).eq('listing_id',id):sb.from('favorites').insert({user_id:S.user.id,listing_id:id})).then(r=>{if(r.error){has?S.favs.add(id):S.favs.delete(id);$$(`[data-fav="${id}"]`).forEach(b=>b.setAttribute('aria-pressed',S.favs.has(id)));toast(errMsg(r.error))}});
     toast(has?'أُزيل الإعلان من المفضلة.':'أُضيف الإعلان إلى المفضلة.');return}
   if(el=c('[data-atab]')){adminTab(el.dataset.atab);return}
+  if(el=c('[data-af]')){const [k,v]=el.dataset.af.split(':');S.af[k]=v;S.adm=null;renderAdmin();fetchAdmin().then(renderAdmin).catch(x=>toast(errMsg(x)));return}
   if(el=c('[data-tab]')){S.tab=el.dataset.tab;renderMine();return}
   if(el=c('[data-crumb]')){S.F.prov=el.dataset.crumb;return}
   if(el=c('[data-g]')){const s=$('#slides'),n=s.children.length;let i=Math.round(Math.abs(s.scrollLeft)/s.clientWidth)+(+el.dataset.g);i=Math.max(0,Math.min(n-1,i));s.children[i].scrollIntoView({behavior:'smooth',inline:'start',block:'nearest'});return}
@@ -804,10 +828,12 @@ document.addEventListener('change',e=>{const t=e.target;
   else if(t.id==='f-type'||t.id==='f-prop')toggleType();
   else if(t.id==='f-photos'){addPhotos([...t.files]);t.value=''}
   else if(t.id==='f-videos'){addVideos([...t.files]);t.value=''}
+  else if(t.dataset&&t.dataset.rv){const id=+t.dataset.rv,on=t.checked,l=(S.adm||[]).find(x=>x.id===id);sb.rpc('set_reviewed',{p_id:id,p_val:on}).then(r=>{if(r.error){t.checked=!on;toast(errMsg(r.error))}else{if(l)l.rev=on;toast(on?'تم تعليم الإعلان كمُراجَع.':'أُزيلت علامة المراجعة.')}})}
   else if(t.id==='autoSw'){const on=t.checked;sb.rpc('admin_set_setting',{p_key:'auto_publish',p_value:on}).then(r=>{if(r.error){t.checked=!on;toast('ليس لديك صلاحية تغيير هذا الإعداد.')}else{LIM.auto=on;toast(on?'تم تشغيل النشر التلقائي.':'تم إيقاف النشر التلقائي.');renderAdmin()}})}
 });
 document.addEventListener('submit',e=>{e.preventDefault();const id=e.target.id;
-  if(id==='sf'){S.F.q=$('#q').value;renderResults();$('#grid').scrollIntoView({behavior:'smooth',block:'start'})}
+  if(id==='sf'){const cd=codeOf($('#q').value);if(cd){location.hash='listing-'+cd;return}S.F.q=$('#q').value;renderResults();$('#grid').scrollIntoView({behavior:'smooth',block:'start'})}
+  else if(id==='af'){S.af.q=$('#aq').value.trim();S.adm=null;renderAdmin();fetchAdmin().then(renderAdmin).catch(x=>toast(errMsg(x)))}
   else if(id==='lf')submitForm();
   else if(id==='lf2')doLogin();else if(id==='cf')doCode();else if(id==='ff')doForgot();else if(id==='pf')doNewPw();
   else if(id==='sf2')createStaff();
