@@ -3,26 +3,26 @@
 <title>سوق وناس</title>
 <meta name="description" content="سوق وناس: إعلانات عقارية في كل المحافظات السورية، شقق وفلل ومحلات وأراضٍ للبيع والإيجار.">
 
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Reem+Kufi:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Amiri:wght@400;700&display=swap">
 <style>
 /* Concept: Arabic RTL classifieds. Violet/citron brand, dusk skyline hero, calm cards. */
 :root{
   --f-body:"IBM Plex Sans Arabic",Tahoma,"Segoe UI",system-ui,sans-serif;
-  --f-disp:"Reem Kufi","IBM Plex Sans Arabic",Tahoma,system-ui,sans-serif;
-  --bg:#FBFAF6;--surface:#FFFFFF;--surface2:#F4F1EA;--ink:#201A32;--ink2:#5B5470;--line:#E4DFEA;
-  --primary:#4825A8;--primary-h:#5B34C7;--on-primary:#FFFFFF;--link:#4825A8;--tint:#EEE9FA;
-  --citron:#E2F45D;--on-citron:#201A32;--head-bg:#FFFFFF;
+  --f-disp:"Amiri","IBM Plex Sans Arabic",Tahoma,system-ui,sans-serif;
+  --bg:#F7F1E3;--surface:#FFFFFF;--surface2:#EFE6D2;--ink:#2A2118;--ink2:#6B5D4B;--line:#E3D6BD;
+  --primary:#1E5B45;--primary-h:#2A7258;--on-primary:#FFFFFF;--link:#1E5B45;--tint:#E3EFE6;
+  --citron:#D8A93A;--on-citron:#2A2118;--head-bg:#FFFFFF;
   --ok:#1B6B45;--ok-bg:#E3F3EA;--warn:#8A5700;--warn-bg:#FBEFD5;--bad:#A8261E;--bad-bg:#FBE6E4;
-  --shadow:0 1px 2px rgba(32,26,50,.06),0 6px 18px rgba(32,26,50,.06);
+  --shadow:0 1px 2px rgba(42,33,24,.06),0 6px 18px rgba(42,33,24,.06);
 }
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
-  --bg:#150F22;--surface:#201A32;--surface2:#2A2342;--ink:#F3F0FA;--ink2:#B6AECB;--line:#3A3159;
-  --primary:#6B45D6;--primary-h:#7C58E6;--link:#BBA6FF;--tint:#2D2350;--head-bg:#1A1429;
+  --bg:#17130E;--surface:#2A2118;--surface2:#2D251A;--ink:#F4ECDC;--ink2:#BDB09A;--line:#43382A;
+  --primary:#3E9170;--primary-h:#4DA583;--link:#9AD4B6;--tint:#24382C;--head-bg:#1D1710;
   --ok:#7AD9A6;--ok-bg:#16382A;--warn:#F0C26A;--warn-bg:#3B2D10;--bad:#FF9D96;--bad-bg:#3E1A18;
   --shadow:0 1px 2px rgba(0,0,0,.3),0 6px 18px rgba(0,0,0,.25);color-scheme:dark}}
 :root[data-theme="dark"]{
-  --bg:#150F22;--surface:#201A32;--surface2:#2A2342;--ink:#F3F0FA;--ink2:#B6AECB;--line:#3A3159;
-  --primary:#6B45D6;--primary-h:#7C58E6;--link:#BBA6FF;--tint:#2D2350;--head-bg:#1A1429;
+  --bg:#17130E;--surface:#2A2118;--surface2:#2D251A;--ink:#F4ECDC;--ink2:#BDB09A;--line:#43382A;
+  --primary:#3E9170;--primary-h:#4DA583;--link:#9AD4B6;--tint:#24382C;--head-bg:#1D1710;
   --ok:#7AD9A6;--ok-bg:#16382A;--warn:#F0C26A;--warn-bg:#3B2D10;--bad:#FF9D96;--bad-bg:#3E1A18;
   --shadow:0 1px 2px rgba(0,0,0,.3),0 6px 18px rgba(0,0,0,.25);color-scheme:dark}
 *{box-sizing:border-box}
@@ -41,7 +41,7 @@ h1,h2,h3{font-family:var(--f-disp);font-weight:600;line-height:1.35;margin:0;tex
 .brand{display:flex;align-items:center;gap:9px;color:var(--ink)}
 .mark{width:15px;height:15px;background:var(--citron);border-radius:3px;position:relative;box-shadow:0 0 0 1.5px var(--primary)}
 .mark::after{content:"";position:absolute;inset:5px;background:var(--primary);border-radius:50%}
-.brand b{font-family:var(--f-disp);font-size:27px;font-weight:700;letter-spacing:-.01em}
+.brand b{font-family:var(--f-disp);font-size:30px;font-weight:700}
 .sp{flex:1}
 .nav{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;padding-bottom:8px;margin-top:-2px}
 .nav a{padding:6px 14px;border-radius:999px;color:var(--ink2);white-space:nowrap;font-weight:500}
@@ -49,7 +49,7 @@ h1,h2,h3{font-family:var(--f-disp);font-weight:600;line-height:1.35;margin:0;tex
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;border:1.5px solid transparent;border-radius:10px;padding:9px 16px;font-weight:600;cursor:pointer;background:var(--primary);color:var(--on-primary);min-height:42px;transition:background .15s}
 .btn:hover{background:var(--primary-h)}
 .btn.cit{background:var(--citron);color:var(--on-citron)}
-.btn.cit:hover{background:#d4e84a}
+.btn.cit:hover{background:#C99A2E}
 .btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
 .btn.ghost:hover{background:var(--surface2)}
 .btn.sm{padding:5px 12px;min-height:34px;font-size:14px;border-radius:8px}
@@ -57,10 +57,10 @@ h1,h2,h3{font-family:var(--f-disp);font-weight:600;line-height:1.35;margin:0;tex
 .btn[disabled]{opacity:.5;cursor:not-allowed}
 .who{color:var(--ink2);font-size:14px}
 /* hero */
-.hero{position:relative;overflow:hidden;color:#fff;background:linear-gradient(180deg,#2B1275 0%,#4825A8 58%,#6F42CC 100%)}
+.hero{position:relative;overflow:hidden;color:#fff;background:linear-gradient(180deg,#0F3D2E 0%,#1E5B45 58%,#2F7A5D 100%)}
 .hero .in{position:relative;z-index:2;padding-block:34px 118px}
 .hero h1{font-size:clamp(26px,5vw,42px);max-width:18ch}
-.hero p{margin:10px 0 0;max-width:46ch;color:#E6DEFA}
+.hero p{margin:10px 0 0;max-width:46ch;color:#DCEBDD}
 .slogan{display:inline-block;margin-top:14px;font-family:var(--f-disp);color:var(--citron);font-size:19px}
 .sky{position:absolute;inset:auto 0 0;width:100%;height:150px;z-index:1;pointer-events:none}
 .sbox{margin-top:20px;background:var(--surface);color:var(--ink);border-radius:14px;padding:10px;box-shadow:var(--shadow);max-width:760px}
@@ -93,7 +93,7 @@ textarea.inp{min-height:120px;resize:vertical}
 .chip{border:1.5px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:4px 13px;cursor:pointer;font-size:14px;white-space:nowrap}
 .chip small{color:var(--ink2);margin-inline-start:4px;font-variant-numeric:tabular-nums}
 .chip[aria-pressed="true"]{background:var(--primary);border-color:var(--primary);color:var(--on-primary)}
-.chip[aria-pressed="true"] small{color:#E6DEFA}
+.chip[aria-pressed="true"] small{color:#DCEBDD}
 .bar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:18px 0 12px;flex-wrap:wrap}
 .bar b{font-family:var(--f-disp);font-size:18px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
@@ -101,8 +101,8 @@ textarea.inp{min-height:120px;resize:vertical}
 .card .ph{position:relative;display:block;aspect-ratio:16/10;background:var(--tint)}
 .card .ph svg.art{display:block;width:100%;height:100%}
 .tag{position:absolute;top:10px;inset-inline-start:10px;background:var(--citron);color:var(--on-citron);font-weight:700;font-size:12.5px;padding:2px 10px;border-radius:6px}
-.cnt{position:absolute;bottom:8px;inset-inline-start:10px;background:rgba(32,26,50,.78);color:#fff;font-size:12px;padding:2px 9px;border-radius:6px;display:flex;gap:8px;align-items:center}
-.fav{position:absolute;top:8px;inset-inline-end:8px;z-index:3;width:38px;height:38px;border-radius:50%;border:0;background:rgba(255,255,255,.92);color:#201A32;cursor:pointer;display:grid;place-items:center}
+.cnt{position:absolute;bottom:8px;inset-inline-start:10px;background:rgba(42,33,24,.78);color:#fff;font-size:12px;padding:2px 9px;border-radius:6px;display:flex;gap:8px;align-items:center}
+.fav{position:absolute;top:8px;inset-inline-end:8px;z-index:3;width:38px;height:38px;border-radius:50%;border:0;background:rgba(255,255,255,.92);color:#2A2118;cursor:pointer;display:grid;place-items:center}
 .fav[aria-pressed="true"]{color:#C8261E}.fav[aria-pressed="true"] .ic{fill:currentColor}
 .cb{padding:12px 14px 14px;display:flex;flex-direction:column;gap:6px;flex:1}
 .price{font-family:var(--f-disp);font-size:21px;font-weight:700;color:var(--link);font-variant-numeric:tabular-nums}
@@ -125,11 +125,11 @@ textarea.inp{min-height:120px;resize:vertical}
 .slides::-webkit-scrollbar{display:none}
 .slide{flex:0 0 100%;min-width:0;scroll-snap-align:start;aspect-ratio:16/10;position:relative}
 .slide svg.art{display:block;width:100%;height:100%}
-.vid{display:grid;place-items:center;height:100%;background:#201A32;color:#fff;text-align:center;padding:16px}
-.vid .pl{width:64px;height:64px;border-radius:50%;background:var(--citron);color:#201A32;display:grid;place-items:center;margin:0 auto 10px}
-.gnav{position:absolute;top:50%;translate:0 -50%;width:42px;height:42px;border-radius:50%;border:0;background:rgba(255,255,255,.92);color:#201A32;cursor:pointer;display:grid;place-items:center;z-index:2}
+.vid{display:grid;place-items:center;height:100%;background:#2A2118;color:#fff;text-align:center;padding:16px}
+.vid .pl{width:64px;height:64px;border-radius:50%;background:var(--citron);color:#2A2118;display:grid;place-items:center;margin:0 auto 10px}
+.gnav{position:absolute;top:50%;translate:0 -50%;width:42px;height:42px;border-radius:50%;border:0;background:rgba(255,255,255,.92);color:#2A2118;cursor:pointer;display:grid;place-items:center;z-index:2}
 .gnav.p{inset-inline-start:10px}.gnav.n{inset-inline-end:10px}
-.gc{position:absolute;bottom:10px;inset-inline-start:12px;background:rgba(32,26,50,.8);color:#fff;font-size:13px;padding:2px 10px;border-radius:6px;font-variant-numeric:tabular-nums}
+.gc{position:absolute;bottom:10px;inset-inline-start:12px;background:rgba(42,33,24,.8);color:#fff;font-size:13px;padding:2px 10px;border-radius:6px;font-variant-numeric:tabular-nums}
 .head{grid-area:head}.head h1{font-size:clamp(22px,3.4vw,30px)}
 .head .price{font-size:30px;margin-top:8px}
 .meta{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;color:var(--ink2);font-size:14px;align-items:center}
@@ -160,7 +160,7 @@ textarea.inp{min-height:120px;resize:vertical}
 .thumbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:8px;margin-top:10px}
 .th{position:relative;aspect-ratio:1;border-radius:9px;overflow:hidden;background:var(--surface2);display:grid;place-items:center;font-size:12px;color:var(--ink2);text-align:center;padding:4px}
 .th img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.th button{position:absolute;top:4px;inset-inline-end:4px;width:26px;height:26px;border-radius:50%;border:0;background:rgba(32,26,50,.82);color:#fff;cursor:pointer;display:grid;place-items:center;padding:0}
+.th button{position:absolute;top:4px;inset-inline-end:4px;width:26px;height:26px;border-radius:50%;border:0;background:rgba(42,33,24,.82);color:#fff;cursor:pointer;display:grid;place-items:center;padding:0}
 .chk{display:flex;gap:10px;align-items:flex-start;margin-top:14px}
 .chk input{width:20px;height:20px;margin-top:3px;accent-color:var(--primary)}
 .notice{background:var(--warn-bg);color:var(--warn);border-radius:10px;padding:10px 14px;font-size:14px;margin-top:12px}
@@ -175,10 +175,10 @@ textarea.inp{min-height:120px;resize:vertical}
 .sw{display:flex;gap:10px;align-items:center;justify-content:space-between;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px 16px;margin-top:12px}
 .sw input{width:44px;height:24px;accent-color:var(--primary)}
 /* overlays */
-.mod{position:fixed;inset:0;z-index:80;background:rgba(21,15,34,.6);display:grid;place-items:center;padding:16px}
+.mod{position:fixed;inset:0;z-index:80;background:rgba(23,19,14,.6);display:grid;place-items:center;padding:16px}
 .mod .box{max-width:400px;width:100%;box-shadow:var(--shadow)}
 .toast{position:fixed;inset-inline:0;bottom:calc(76px + env(safe-area-inset-bottom,0px));display:grid;place-items:center;z-index:90;pointer-events:none}
-.toast span{background:#201A32;color:#fff;border-radius:10px;padding:10px 18px;box-shadow:var(--shadow);max-width:90vw}
+.toast span{background:#2A2118;color:#fff;border-radius:10px;padding:10px 18px;box-shadow:var(--shadow);max-width:90vw}
 .terms{position:fixed;inset-inline:0;bottom:0;z-index:70;background:var(--surface);border-top:1px solid var(--line);padding-top:10px;padding-bottom:calc(10px + env(safe-area-inset-bottom,0px))}
 .terms .in{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;font-size:14px}
 footer{background:var(--surface);border-top:1px solid var(--line);padding-block:28px 100px;margin-top:20px}
@@ -281,10 +281,10 @@ const dleft=l=>l.exp?Math.max(0,Math.ceil((new Date(l.exp)-Date.now())/864e5)):0
 const store={get(k){try{return localStorage.getItem(k)}catch(_){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(_){}}};
 const S={user:null,F:{q:'',type:'all',prov:'all',dist:'',prop:'all',cur:'all',min:'',max:'',rooms:0,sort:'new'},dists:{},favs:new Set(),pub:[],mine:[],pend:[],one:null,oneId:null,loaded:false,err:false,tab:'published',rej:null,del:null,photos:[],videos:[],busy:false,login:{mode:'in',email:'',msg:''},editing:null,counts:{},log:[]};
 const PAL=[
-{s1:'#EEE9FA',s2:'#D9CEF5',b:'#4825A8',b2:'#6B45D6',a:'#E2F45D',g:'#C9BAEE',w:'#EEE9FA'},
-{s1:'#201A32',s2:'#3A2E66',b:'#6B45D6',b2:'#8E6BF0',a:'#E2F45D',g:'#15101F',w:'#2A2342'},
-{s1:'#F7FBD3',s2:'#E9F3A6',b:'#201A32',b2:'#4825A8',a:'#4825A8',g:'#D5E37A',w:'#F7FBD3'},
-{s1:'#FBFAF6',s2:'#E9E4F3',b:'#201A32',b2:'#4825A8',a:'#E2F45D',g:'#D8D0EA',w:'#FBFAF6'}];
+{s1:'#E3EFE6',s2:'#C7DECE',b:'#1E5B45',b2:'#3E9170',a:'#D8A93A',g:'#B9D3C2',w:'#E3EFE6'},
+{s1:'#2A2118',s2:'#1F4A3A',b:'#3E9170',b2:'#4DA583',a:'#D8A93A',g:'#1B140C',w:'#2D251A'},
+{s1:'#F6E8C3',s2:'#EBD596',b:'#2A2118',b2:'#1E5B45',a:'#1E5B45',g:'#DDBF6C',w:'#F6E8C3'},
+{s1:'#F7F1E3',s2:'#EFE6D2',b:'#2A2118',b2:'#1E5B45',a:'#D8A93A',g:'#D3C6AA',w:'#F7F1E3'}];
 let gid=0;
 function art(prop,seed=0){
   const p=PAL[Math.abs(seed)%4],id='g'+(++gid);
@@ -318,19 +318,19 @@ function art(prop,seed=0){
 }
 function skyline(){
   let r=7;const rnd=()=>(r=(r*9301+49297)%233280)/233280;
-  let s=`<svg class="sky" viewBox="0 0 1200 220" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><defs><radialGradient id="glow" cx="72%" cy="100%" r="55%"><stop offset="0" stop-color="#E2F45D" stop-opacity=".32"/><stop offset="1" stop-color="#E2F45D" stop-opacity="0"/></radialGradient></defs><rect width="1200" height="220" fill="url(#glow)"/>`;
+  let s=`<svg class="sky" viewBox="0 0 1200 220" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><defs><radialGradient id="glow" cx="72%" cy="100%" r="55%"><stop offset="0" stop-color="#D8A93A" stop-opacity=".32"/><stop offset="1" stop-color="#D8A93A" stop-opacity="0"/></radialGradient></defs><rect width="1200" height="220" fill="url(#glow)"/>`;
   let x=0;
-  while(x<1200){const w=34+rnd()*46,h=50+rnd()*60;s+=`<rect x="${x}" y="${220-h}" width="${w}" height="${h}" fill="#3A1C8F" opacity=".7"/>`;x+=w+2}
-  s+=`<path d="M0 220V150Q110 142 170 112H196V92h12V84h12v8h12V84h12v8h12v20H330Q410 138 470 220Z" fill="#201A32"/>`;
+  while(x<1200){const w=34+rnd()*46,h=50+rnd()*60;s+=`<rect x="${x}" y="${220-h}" width="${w}" height="${h}" fill="#174D3A" opacity=".7"/>`;x+=w+2}
+  s+=`<path d="M0 220V150Q110 142 170 112H196V92h12V84h12v8h12V84h12v8h12v20H330Q410 138 470 220Z" fill="#2A2118"/>`;
   x=470;
   while(x<1200){
     const w=30+rnd()*40,h=44+rnd()*70,y=220-h;
-    s+=`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="#201A32"/>`;
-    for(let wy=y+10;wy<216-8;wy+=16)for(let wx=x+7;wx<x+w-9;wx+=14)if(rnd()>.62)s+=`<rect x="${wx}" y="${wy}" width="5" height="7" fill="#E2F45D" opacity=".85"/>`;
-    if(rnd()>.8)s+=`<path d="M${x+4} ${y}a${(w-8)/2} ${(w-8)/2} 0 0 1 ${w-8} 0z" fill="#201A32"/>`;
+    s+=`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="#2A2118"/>`;
+    for(let wy=y+10;wy<216-8;wy+=16)for(let wx=x+7;wx<x+w-9;wx+=14)if(rnd()>.62)s+=`<rect x="${wx}" y="${wy}" width="5" height="7" fill="#D8A93A" opacity=".85"/>`;
+    if(rnd()>.8)s+=`<path d="M${x+4} ${y}a${(w-8)/2} ${(w-8)/2} 0 0 1 ${w-8} 0z" fill="#2A2118"/>`;
     x+=w+3;
   }
-  s+=`<rect x="905" y="70" width="11" height="150" fill="#201A32"/><rect x="901" y="100" width="19" height="5" fill="#201A32"/><path d="M905 70l5.5-26 5.5 26z" fill="#201A32"/>`;
+  s+=`<rect x="905" y="70" width="11" height="150" fill="#2A2118"/><rect x="901" y="100" width="19" height="5" fill="#2A2118"/><path d="M905 70l5.5-26 5.5 26z" fill="#2A2118"/>`;
   return s+'</svg>';
 }
 const COLS='id,owner_id,advertiser_name,advertiser_kind,title,description,listing_type,property_type,province_id,area_text,district_id,price,currency,rent_period,size_m2,rooms,baths,floor,map_url,phone_verified,is_featured,status,published_at,expires_at,created_at,listing_media(kind,storage_path,url,position,duration_sec)';
@@ -365,7 +365,7 @@ function toast(m){const t=$('#toast');t.innerHTML=`<span>${esc(m)}</span>`;clear
 function renderHeader(){
   $('#hdr').innerHTML=`<a class="brand" href="#home" aria-label="سوق وناس، الصفحة الرئيسية"><span class="mark"></span><b>سوق وناس</b></a><span class="sp"></span>`+
   (S.user?`<span class="who">${ic('user')} ${esc(S.user.name)}</span><button class="btn ghost sm" data-mode2="newpw">كلمة المرور</button><button class="btn ghost sm" data-act="logout">خروج</button>`:`<button class="btn ghost sm" data-act="login">تسجيل الدخول</button>`)+
-  `<a class="btn cit" href="#add">${ic('plus')} أضف إعلانًا</a>`;
+  `<a class="btn cit" href="#add">${ic('plus')} أضف إعلانك</a>`;
   const r=route().n,it=[['home','العقارات'],['mine','إعلاناتي']];if(S.user&&S.user.staff)it.push(['admin','لوحة الإدارة']);
   $('#nav').innerHTML=it.map(([k,t])=>`<a href="#${k}" ${(r===k||(k==='home'&&r==='listing'))?'aria-current="page"':''}>${t}</a>`).join('');
 }
@@ -375,7 +375,7 @@ function card(l){
 <button class="fav" data-fav="${l.id}" aria-pressed="${S.favs.has(l.id)}" aria-label="إضافة إلى المفضلة">${ic('heart')}</button>
 <div class="cb"><div class="price">${priceH(l)}</div><h3><a href="#listing-${l.id}">${esc(l.title)}</a></h3>
 <p class="loc">${ic('pin')} ${PN[l.prov]} · ${esc(l.area)}</p><ul class="facts">${f.join('')}</ul>
-<div class="cf"><span>${PROP[l.prop]} · ${ago(l.age)}</span>${l.ver?`<span class="vb">${ic('shield')}رقم موثّق</span>`:''}</div></div></article>`;
+<div class="cf"><span>${PROP[l.prop]} · ${ago(l.age)}</span>${l.ver?`<span class="vb">${ic('shield')}رقم مؤكد</span>`:''}</div></div></article>`;
 }
 function base(skipProv){
   const F=S.F,qq=F.q.trim();
@@ -392,12 +392,12 @@ function filtered(){
 function renderHome(){
   const F=S.F;
   $('#main').innerHTML=`<section class="hero">${skyline()}<div class="in">
-<h1>ابحث عن عقارك في أي محافظة سورية</h1>
-<p>شقق وفلل ومحلات وأراضٍ للبيع والإيجار، من مالكين ومكاتب عقارية.</p><span class="slogan">كل شي إلو سوق</span>
-<div class="sbox"><form id="sf" role="search"><input type="search" id="q" value="${esc(F.q)}" placeholder="اكتب المنطقة أو الحي أو نوع العقار" aria-label="بحث"><button class="btn" type="submit">${ic('search')} بحث</button></form>
+<h1>ابحث عن عقارك في كل سوريا</h1>
+<p>شقق وبيوت ومحلات وأراضٍ للبيع والإيجار، من أصحابها ومن المكاتب العقارية.</p><span class="slogan">كل شي إلو سوق</span>
+<div class="sbox"><form id="sf" role="search"><input type="search" id="q" value="${esc(F.q)}" placeholder="ابحث باسم الحي أو نوع العقار" aria-label="بحث"><button class="btn" type="submit">${ic('search')} بحث</button></form>
 <div class="tabs" id="tabs">${[['all','الكل'],...Object.entries(TYPE)].map(([k,t])=>`<button type="button" data-type="${k}" aria-pressed="${F.type===k}">${t}</button>`).join('')}</div></div>
 </div></section>
-<div class="in home"><details class="fbox" id="fbox"><summary>تصفية النتائج</summary><div class="fh">تصفية النتائج</div>
+<div class="in home"><details class="fbox" id="fbox"><summary>حدّد بحثك</summary><div class="fh">حدّد بحثك</div>
 <div class="fld"><label for="fprov">المحافظة</label><select class="inp" id="fprov"><option value="all">كل المحافظات</option>${PROV.map(([k,n])=>`<option value="${k}">${n}</option>`).join('')}</select></div>
 <div class="fld"><label for="fdist">المنطقة</label><select class="inp" id="fdist"></select></div>
 <div class="fld"><label for="fprop">نوع العقار</label><select class="inp" id="fprop"><option value="all">الكل</option>${Object.entries(PROP).map(([k,t])=>`<option value="${k}">${t}</option>`).join('')}</select></div>
@@ -405,7 +405,7 @@ function renderHome(){
 <div class="fld"><span class="lbl">السعر</span><div class="two"><input class="inp" id="fmin" type="number" min="0" inputmode="numeric" placeholder="من" aria-label="السعر من" value="${esc(F.min)}"><input class="inp" id="fmax" type="number" min="0" inputmode="numeric" placeholder="إلى" aria-label="السعر إلى" value="${esc(F.max)}"></div><span class="hint" id="phint"></span></div>
 <div class="fld"><label for="frooms">عدد الغرف</label><select class="inp" id="frooms">${[0,1,2,3,4,5].map(n=>`<option value="${n}">${n?n+' أو أكثر':'الكل'}</option>`).join('')}</select></div>
 <div class="fld"><label for="fsort">الترتيب</label><select class="inp" id="fsort"><option value="new">الأحدث</option><option value="pa">السعر من الأقل</option><option value="pd">السعر من الأعلى</option></select></div>
-<div class="fld"><button class="btn ghost" type="button" data-act="clear">مسح التصفية</button></div></details>
+<div class="fld"><button class="btn ghost" type="button" data-act="clear">مسح الاختيارات</button></div></details>
 <section><div class="bar"><b id="count"></b></div><div class="grid" id="grid"></div></section></div>`;
   $('#fprop').value=F.prop;$('#fprov').value=F.prov;fillDist('#fdist',F.prov,F.dist,'كل المناطق');$('#frooms').value=F.rooms;$('#fsort').value=F.sort;
   const mq=matchMedia('(min-width:901px)'),fb=$('#fbox');fb.open=mq.matches;
@@ -419,10 +419,10 @@ function renderResults(){
   const F=S.F,r=filtered(),all=base(true);
   $('#count').textContent=!S.loaded?'':arCount(r.length,'إعلان واحد','إعلانان','إعلانات','إعلانًا');
   const pure=F.q===''&&F.type==='all'&&F.prop==='all'&&F.cur==='all'&&!F.rooms;
-  $('#grid').innerHTML=!S.loaded?(S.err?`<div class="empty"><h3>تعذّر تحميل الإعلانات</h3><p>تحقق من اتصالك بالإنترنت ثم حاول مرة أخرى.</p><button class="btn" data-act="retry">إعادة المحاولة</button></div>`:`<div class="empty"><h3>جارٍ تحميل الإعلانات…</h3></div>`)
+  $('#grid').innerHTML=!S.loaded?(S.err?`<div class="empty"><h3>لم نستطع عرض الإعلانات</h3><p>تأكد من الإنترنت ثم حاول من جديد.</p><button class="btn" data-act="retry">إعادة المحاولة</button></div>`:`<div class="empty"><h3>جارٍ تحميل الإعلانات…</h3></div>`)
    :r.length?r.map(card).join(''):(F.prov!=='all'&&pure)
-   ?`<div class="empty"><h3>لا توجد إعلانات في ${PN[F.prov]} حتى الآن</h3><p>كن أول من ينشر إعلانًا عقاريًا في ${PN[F.prov]}.</p><a class="btn" href="#add">${ic('plus')} أضف إعلانك</a></div>`
-   :`<div class="empty"><h3>لا توجد نتائج مطابقة</h3><p>غيّر خيارات التصفية أو ابحث في محافظة أخرى.</p><button class="btn ghost" data-act="clear">مسح التصفية</button></div>`;
+   ?`<div class="empty"><h3>لا توجد إعلانات في ${PN[F.prov]} حتى الآن</h3><p>كن أول من ينشر إعلانًا في ${PN[F.prov]}.</p><a class="btn" href="#add">${ic('plus')} أضف إعلانك</a></div>`
+   :`<div class="empty"><h3>لم نجد إعلانات مطابقة</h3><p>جرّب تغيير الاختيارات أو اختر محافظة أخرى.</p><button class="btn ghost" data-act="clear">مسح الاختيارات</button></div>`;
   const hc=F.cur==='all';['fmin','fmax'].forEach(i=>{const e=$('#'+i);if(e)e.disabled=hc});
   const ph=$('#phint');if(ph)ph.textContent=hc?'اختر العملة أولًا لتحديد السعر.':`السعر بالـ${F.cur==='USD'?'دولار':'ليرة السورية'}.`;
   const so=$('#fsort');if(so){so.options[1].disabled=hc;so.options[2].disabled=hc;so.value=F.sort}
@@ -430,15 +430,15 @@ function renderResults(){
   $$('#tabs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.type===F.type));
 }
 function phoneBox(l){
-  if(!S.user)return `<div class="gate">${ic('lock')}<div>سجّل الدخول لترى رقم هاتف المعلن.</div><button class="btn" data-act="login">تسجيل الدخول</button></div>`;
-  if(!l.phone)return `<p class="hint">لا يتوفر رقم هاتف لهذا الإعلان.</p>`;
+  if(!S.user)return `<div class="gate">${ic('lock')}<div>سجّل دخولك لترى رقم صاحب الإعلان.</div><button class="btn" data-act="login">تسجيل الدخول</button></div>`;
+  if(!l.phone)return `<p class="hint">لا يوجد رقم هاتف لهذا الإعلان.</p>`;
   const wa=l.phone.replace(/\D/g,'');
   return `<div class="ph-num" id="pnum" dir="ltr">${esc(l.phone)}</div><div class="stack"><button class="btn" data-copy="${esc(l.phone)}">${ic('copy')} نسخ الرقم</button><a class="btn ghost" href="tel:${wa}">${ic('phone')} اتصال</a><a class="btn wa" href="https://wa.me/${wa}" target="_blank" rel="noopener">${ic('chat')} واتساب</a></div><p class="hint" style="margin:10px 0 0">قل للمعلن إنك رأيت الإعلان في «سوق وناس».</p>`;
 }
 function renderDetail(id){
   const l=S.oneId===id?S.one:null;
   if(!S.loadedOne&&!l){$('#main').innerHTML=`<div class="in page"><h1>جارٍ التحميل…</h1></div>`;return}
-  if(!l){$('#main').innerHTML=`<div class="in page"><h1>الإعلان غير متاح</h1><p class="hint">ربما انتهت مدته أو تمت إزالته.</p><a class="btn" href="#home">العودة إلى الإعلانات</a></div>`;return}
+  if(!l){$('#main').innerHTML=`<div class="in page"><h1>هذا الإعلان غير موجود</h1><p class="hint">قد تكون مدته انتهت أو تم حذفه.</p><a class="btn" href="#home">الرجوع إلى الإعلانات</a></div>`;return}
   const slides=[];
   l.photos.forEach(u=>slides.push(`<div class="slide"><img class="art" alt="" src="${esc(u)}"></div>`));
   if(!l.photos.length)slides.push(`<div class="slide">${art(l.prop,l.id)}</div>`);
@@ -450,22 +450,22 @@ function renderDetail(id){
   $('#main').innerHTML=`<div class="in"><nav class="crumb" aria-label="مسار التنقل"><a href="#home">الإعلانات</a> ${ic('cl')} <a href="#home" data-crumb="${l.prov}">${PN[l.prov]}</a> ${ic('cl')} <span>${PROP[l.prop]}</span></nav>
 <div class="det"><div class="gal" id="gal" tabindex="0" aria-label="معرض الصور. استخدم أسهم لوحة المفاتيح للتنقل."><div class="slides" id="slides">${slides.join('')}</div>
 ${tot>1?`<button class="gnav p" data-g="-1" aria-label="السابق">${ic('cr')}</button><button class="gnav n" data-g="1" aria-label="التالي">${ic('cl')}</button>`:''}<span class="gc" id="gc">1 / ${tot}</span></div>
-<div class="head">${l.st!=='published'?`<div class="meta" style="margin:0 0 10px"><span class="pill ${st[1]}">${st[0]}</span><span>هذا الإعلان غير ظاهر للزوار.</span></div>`:''}<h1>${esc(l.title)}</h1><div class="price">${priceH(l)}</div>
+<div class="head">${l.st!=='published'?`<div class="meta" style="margin:0 0 10px"><span class="pill ${st[1]}">${st[0]}</span><span>هذا الإعلان لا يراه الزوار.</span></div>`:''}<h1>${esc(l.title)}</h1><div class="price">${priceH(l)}</div>
 <div class="meta"><span class="pill">${TYPE[l.type]}</span><span>${ic('pin')} ${PN[l.prov]} · ${esc(l.area)}</span><span>${ic('clock')} ${ago(l.age)}</span></div></div>
 <div class="tbl">${rows.map(([a,b])=>`<div><span>${a}</span><b>${esc(b)}</b></div>`).join('')}</div>
-<div class="dsc"><h2>الوصف</h2><p>${esc(l.desc||'لم يضف المعلن وصفًا.')}</p><a href="${esc(mapLink)}" target="_blank" rel="noopener">${ic('out')} عرض الموقع على الخريطة</a></div>
-<aside class="side"><div class="box"><h3>المعلن</h3><div class="meta" style="margin:0"><b style="color:var(--ink)">${esc(l.who)}</b><span class="pill mut">${l.kind==='agent'?'مكتب عقاري':'مالك'}</span>${l.ver?`<span class="vb">${ic('shield')}رقم موثّق</span>`:''}</div>${phoneBox(l)}</div>
-<div class="box"><h3>نصائح للأمان</h3><ul class="tips"><li>عاين العقار بنفسك قبل دفع أي مبلغ.</li><li>لا تحوّل مالًا مقدمًا لشخص لم تلتقِ به.</li><li>تأكد من سند الملكية أو عقد الإيجار.</li></ul></div>
+<div class="dsc"><h2>الوصف</h2><p>${esc(l.desc||'لم يكتب صاحب الإعلان وصفًا.')}</p><a href="${esc(mapLink)}" target="_blank" rel="noopener">${ic('out')} عرض الموقع على الخريطة</a></div>
+<aside class="side"><div class="box"><h3>صاحب الإعلان</h3><div class="meta" style="margin:0"><b style="color:var(--ink)">${esc(l.who)}</b><span class="pill mut">${l.kind==='agent'?'مكتب عقاري':'مالك'}</span>${l.ver?`<span class="vb">${ic('shield')}رقم مؤكد</span>`:''}</div>${phoneBox(l)}</div>
+<div class="box"><h3>نصائح لسلامتك</h3><ul class="tips"><li>شاهد العقار بنفسك قبل أن تدفع أي مبلغ.</li><li>لا ترسل مالًا مقدمًا لشخص لم تقابله.</li><li>اطلب سند الملكية أو عقد الإيجار وتأكد منه.</li></ul></div>
 <div class="box"><div class="tbl" style="border:0;padding:0;display:block;background:none"><div><span>رقم الإعلان</span><b>${l.id}</b></div>${l.st==='published'?`<div><span>المدة المتبقية</span><b>${left(exp)}</b></div>`:''}</div>${mine?`<a class="btn ghost sm" style="margin-top:10px" href="#edit-${l.id}">تعديل الإعلان</a>`:`<button class="btn ghost sm" style="margin-top:10px" data-act="report">الإبلاغ عن الإعلان</button>`}</div></aside></div></div>`;
 }
 function gate(t,sub){return `<div class="in page"><h1>${t}</h1><p class="hint" style="font-size:15px;margin:6px 0 16px">${sub}</p><button class="btn" data-act="login">تسجيل الدخول</button></div>`}
-const GATE_SUB='تصفح الإعلانات متاح للجميع. أما نشر إعلان أو رؤية رقم الهاتف فيحتاجان إلى حساب.';
+const GATE_SUB='تستطيع تصفح الإعلانات بدون حساب. لنشر إعلان أو رؤية رقم الهاتف، سجّل دخولك أولًا.';
 const fld=(id,lb,ctl,full)=>`<div class="fld ${full?'full':''}"><label for="${id}">${lb}</label>${ctl}<div class="err" id="e-${id}"></div></div>`;
 const opts=(o,ph)=>(ph?`<option value="">${ph}</option>`:'')+Object.entries(o).map(([k,t])=>`<option value="${k}">${t}</option>`).join('');
 function renderAdd(edit){
-  if(!S.user){$('#main').innerHTML=gate(edit?'تعديل الإعلان':'أضف إعلانًا',GATE_SUB);return}
+  if(!S.user){$('#main').innerHTML=gate(edit?'تعديل الإعلان':'أضف إعلانك',GATE_SUB);return}
   S.editing=edit||null;
-  $('#main').innerHTML=`<div class="in"><div class="page"><h1>${edit?'تعديل الإعلان':'أضف إعلانًا عقاريًا'}</h1><p class="hint" style="font-size:15px">${edit?'بعد تعديل العنوان أو الوصف أو السعر، يعود الإعلان إلى المراجعة قبل ظهوره من جديد.':`سيراجع فريقنا إعلانك قبل نشره. بعد النشر يبقى ظاهرًا ${LIM.days} يومًا.`}</p>
+  $('#main').innerHTML=`<div class="in"><div class="page"><h1>${edit?'تعديل الإعلان':'أضف إعلان عقار'}</h1><p class="hint" style="font-size:15px">${edit?'بعد تعديل العنوان أو الوصف أو السعر، يعود الإعلان إلى المراجعة قبل ظهوره من جديد.':`سيراجع فريقنا إعلانك قبل نشره. بعد النشر يبقى ظاهرًا ${LIM.days} يومًا.`}</p>
 <form id="lf" novalidate>
 <div class="sect"><h2>تفاصيل الإعلان</h2><div class="fg">
 ${fld('f-title','عنوان الإعلان *','<input class="inp" id="f-title" maxlength="90" placeholder="مثال: شقة 3 غرف للبيع في المزة">',1)}
@@ -479,17 +479,17 @@ ${fld('f-cur','العملة',`<select class="inp" id="f-cur"><option value="USD"
 <div id="perw" hidden>${fld('f-per','مدة الإيجار','<select class="inp" id="f-per"><option value="month">شهريًا</option><option value="year">سنويًا</option></select>')}</div>
 ${fld('f-size','المساحة بالمتر المربع *','<input class="inp" id="f-size" type="number" min="0" inputmode="numeric">')}
 <div id="roomw" class="full" style="display:contents">${fld('f-rooms','عدد الغرف','<input class="inp" id="f-rooms" type="number" min="0" inputmode="numeric">')}${fld('f-baths','عدد الحمامات','<input class="inp" id="f-baths" type="number" min="0" inputmode="numeric">')}${fld('f-floor','الطابق','<input class="inp" id="f-floor" type="number" min="0" inputmode="numeric">')}</div>
-${fld('f-desc','الوصف','<textarea class="inp" id="f-desc" maxlength="1500" placeholder="اذكر حالة العقار وما يميزه والخدمات القريبة منه"></textarea>',1)}
+${fld('f-desc','الوصف','<textarea class="inp" id="f-desc" maxlength="1500" placeholder="اكتب حالة العقار، وما يميّزه، وما يوجد قربه"></textarea>',1)}
 ${fld('f-map','رابط الموقع على الخريطة (اختياري)','<input class="inp" id="f-map" type="url" dir="ltr" placeholder="https://">',1)}
 </div></div>
 ${edit?'':`<div class="sect"><h2>الصور والفيديو</h2>
-<div class="fld"><span class="lbl">الصور (من 1 إلى ${LIM.photos}) *</span><label class="drop" id="pdrop" for="f-photos">${ic('img')}<b>اسحب الصور إلى هنا أو اضغط للاختيار</b><span class="hint" id="pcnt"></span></label><input id="f-photos" type="file" accept="image/*" multiple hidden><div class="err" id="e-f-photos"></div><div class="thumbs" id="pthumbs"></div></div>
+<div class="fld"><span class="lbl">الصور (من 1 إلى ${LIM.photos}) *</span><label class="drop" id="pdrop" for="f-photos">${ic('img')}<b>اسحب الصور هنا أو اضغط لاختيارها</b><span class="hint" id="pcnt"></span></label><input id="f-photos" type="file" accept="image/*" multiple hidden><div class="err" id="e-f-photos"></div><div class="thumbs" id="pthumbs"></div></div>
 <div class="fld"><span class="lbl">الفيديو (اختياري): حتى ${LIM.videos} مقاطع، مدة المقطع حتى ${LIM.secs} ثانية وحجمه حتى ${LIM.maxVideoMB} ميغابايت</span><label class="drop" id="vdrop" for="f-videos">${ic('film')}<b>اختر مقطع فيديو</b><span class="hint" id="vcnt"></span></label><input id="f-videos" type="file" accept="video/mp4,video/webm,video/quicktime" multiple hidden><div class="thumbs" id="vthumbs"></div></div>
 ${fld('f-yt','أو ضع رابط فيديو من يوتيوب','<input class="inp" id="f-yt" dir="ltr" placeholder="https://youtu.be/...">')}</div>`}
 <div class="sect"><h2>التواصل</h2><div class="fg">${fld('f-phone','رقم الهاتف *','<input class="inp" id="f-phone" type="tel" dir="ltr" placeholder="+963 9XX XXX XXX">')}</div>
-<p class="hint">لا يظهر الرقم إلا للأعضاء المسجّلين.</p>
+<p class="hint">الرقم يظهر فقط للمسجّلين في الموقع.</p>
 ${edit?'':`<div class="chk"><input type="checkbox" id="f-terms"><label for="f-terms">أوافق على <a href="#terms" target="_blank">شروط الاستخدام</a> و<a href="#privacy" target="_blank">سياسة الخصوصية</a>.</label></div><div class="err" id="e-f-terms"></div>`}</div>
-<div style="margin-top:18px;display:flex;gap:10px;flex-wrap:wrap"><button class="btn" id="subBtn" type="submit">${edit?'حفظ التعديلات':'أرسل الإعلان للمراجعة'}</button><a class="btn ghost" href="${edit?'#mine':'#home'}">إلغاء</a></div>
+<div style="margin-top:18px;display:flex;gap:10px;flex-wrap:wrap"><button class="btn" id="subBtn" type="submit">${edit?'حفظ التعديلات':'أرسل إعلانك'}</button><a class="btn ghost" href="${edit?'#mine':'#home'}">إلغاء</a></div>
 </form></div></div>`;
   if(edit){const set=(i,v)=>{const e=$('#'+i);if(e&&v!=null)e.value=v};
     set('f-title',edit.title);set('f-type',edit.type);set('f-prop',edit.prop);set('f-prov',edit.prov);fillDist('#f-dist',edit.prov,edit.dist,'اختر المنطقة (اختياري)');set('f-area',edit.area);set('f-price',edit.price);set('f-cur',edit.cur);set('f-per',edit.per);set('f-size',edit.size);set('f-rooms',edit.rooms);set('f-baths',edit.baths);set('f-floor',edit.floor);set('f-desc',edit.desc);set('f-map',edit.map);set('f-phone',edit.phone)}
@@ -515,17 +515,17 @@ function normPhone(s){let d=String(s).replace(/[^\d+]/g,'');if(d.startsWith('+')
 async function submitForm(){
   if(S.busy)return;
   const v=i=>{const e=$('#'+i);return e?(e.value||'').trim():''},er={},ed=S.editing,ytRe=/^(https?:\/\/)?(www\.|m\.)?(youtube\.com\/(watch\?v=|shorts\/)|youtu\.be\/)[\w-]{11}/;
-  if(v('f-title').length<8)er['f-title']='اكتب عنوانًا واضحًا لا يقل عن 8 أحرف.';
+  if(v('f-title').length<8)er['f-title']='اكتب عنوانًا واضحًا (8 أحرف على الأقل).';
   if(!v('f-prov'))er['f-prov']='اختر المحافظة.';
   if(v('f-area').length<2)er['f-area']='اكتب المنطقة أو الحي.';
   if(!(+v('f-price')>0))er['f-price']='اكتب السعر.';
   if(!(+v('f-size')>0))er['f-size']='اكتب المساحة.';
-  if(!/^(\+?963|0)?9\d{8}$/.test(v('f-phone').replace(/[\s-]/g,'')))er['f-phone']='اكتب رقمًا سوريًا صحيحًا، مثل 0944000000 أو ‎+963944000000.';
+  if(!/^(\+?963|0)?9\d{8}$/.test(v('f-phone').replace(/[\s-]/g,'')))er['f-phone']='اكتب رقمًا سوريًا صحيحًا، مثل 0944000000.';
   if(v('f-map')&&!/^https?:\/\//.test(v('f-map')))er['f-map']='الرابط يجب أن يبدأ بـ https://';
   if(!ed){
     if(v('f-yt')&&!ytRe.test(v('f-yt')))er['f-yt']='هذا ليس رابط يوتيوب صحيحًا.';
     if(!S.photos.length)er['f-photos']='أضف صورة واحدة على الأقل.';
-    if(!$('#f-terms').checked)er['f-terms']='يجب الموافقة على الشروط لنشر الإعلان.';
+    if(!$('#f-terms').checked)er['f-terms']='وافق على الشروط لتنشر إعلانك.';
   }
   $$('.err').forEach(e=>e.textContent='');$$('.inp.bad').forEach(e=>e.classList.remove('bad'));
   const ks=Object.keys(er);
@@ -549,18 +549,18 @@ async function submitForm(){
     if(v('f-yt')){try{await q(sb.from('listing_media').insert({listing_id:id,kind:'youtube',url:v('f-yt'),position:200}))}catch(_){fail++}}
     S.photos=[];S.videos=[];S.tab=ins.status;S.mine=[];S.pub=[];S.loaded=false;S.busy=false;
     location.hash='mine';
-    toast(fail?'تم حفظ الإعلان، لكن تعذّر رفع بعض الملفات. افتح الإعلان وتأكد من الصور.':ins.status==='published'?'تم نشر إعلانك.':'وصل إعلانك، وهو قيد المراجعة الآن.');
-  }catch(e){S.busy=false;btn.disabled=false;btn.textContent=ed?'حفظ التعديلات':'أرسل الإعلان للمراجعة';toast(errMsg(e))}
+    toast(fail?'حفظنا إعلانك، لكن بعض الملفات لم تُرفع. افتح الإعلان وتأكد من الصور.':ins.status==='published'?'تم نشر إعلانك.':'استلمنا إعلانك وسنراجعه قريبًا.');
+  }catch(e){S.busy=false;btn.disabled=false;btn.textContent=ed?'حفظ التعديلات':'أرسل إعلانك';toast(errMsg(e))}
 }
 function errMsg(e){const m=String(e&&e.message||e);
   if(/Invalid login/i.test(m))return 'البريد الإلكتروني أو كلمة المرور غير صحيحة.';
-  if(/already registered|already been registered/i.test(m))return 'هذا البريد مسجّل من قبل. جرّب تسجيل الدخول.';
-  if(/Password should be/i.test(m))return 'كلمة المرور قصيرة. استخدم 8 أحرف على الأقل.';
-  if(/rate limit|too many|seconds/i.test(m))return 'محاولات كثيرة. انتظر دقيقة ثم حاول مرة أخرى.';
-  if(/Token has expired|invalid/i.test(m))return 'الرمز غير صحيح أو انتهت صلاحيته.';
-  if(/violates row-level|not allowed|permission denied/i.test(m))return 'ليس لديك صلاحية لهذا الإجراء.';
+  if(/already registered|already been registered/i.test(m))return 'هذا البريد مسجّل من قبل. سجّل دخولك.';
+  if(/Password should be/i.test(m))return 'كلمة المرور قصيرة، اكتب 8 أحرف على الأقل.';
+  if(/rate limit|too many|seconds/i.test(m))return 'محاولات كثيرة. انتظر دقيقة وحاول من جديد.';
+  if(/Token has expired|invalid/i.test(m))return 'الرمز خاطئ أو انتهت مدته.';
+  if(/violates row-level|not allowed|permission denied/i.test(m))return 'لا يمكنك تنفيذ هذا الإجراء.';
   if(/limit reached/i.test(m))return 'وصلت إلى الحد الأقصى المسموح.';
-  if(/Failed to fetch|network/i.test(m))return 'تعذّر الاتصال. تحقق من الإنترنت.';
+  if(/Failed to fetch|network/i.test(m))return 'لا يوجد اتصال. تأكد من الإنترنت.';
   return 'حدث خطأ غير متوقع. حاول مرة أخرى.';}
 const rowH=(l,acts,extra)=>`<div class="row2"><div class="t">${media(l)}</div><div><h3><a href="#listing-${l.id}" style="color:var(--ink)">${esc(l.title)}</a></h3><div class="meta"><span class="pill">${TYPE[l.type]}</span><b style="color:var(--link)">${fmt(l.price)} ${CUR[l.cur]}${l.per?' / '+PER[l.per]:''}</b><span>${PN[l.prov]} · ${esc(l.area)}</span></div>${extra||''}</div><div class="acts">${acts}</div></div>`;
 const B=(a,id,t,c='ghost')=>`<button class="btn sm ${c}" data-act="${a}" data-id="${id}">${t}</button>`;
@@ -653,13 +653,13 @@ async function backup(){try{
   const blob=new Blob([JSON.stringify({exported_at:new Date().toISOString(),listings:l,listing_media:m,users:p,settings:s},null,1)],{type:'application/json'});
   const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='souq-backup-'+new Date().toISOString().slice(0,10)+'.json';document.body.appendChild(a);a.click();a.remove();toast('تم تنزيل النسخة الاحتياطية.')}catch(e){toast(errMsg(e))}}
 const LEGAL={"terms": {"t": "شروط الاستخدام", "h": "<h3>1. من نحن</h3>\n<p>«سوق وناس» منصة إعلانات مبوّبة على الإنترنت، تتيح للناس نشر إعلانات عقارية في سوريا والبحث عنها. نحن لسنا طرفًا في أي عقد بيع أو إيجار بين المعلن والمشتري. نحن نعرض الإعلانات فقط.</p>\n<h3>2. قبول الشروط</h3>\n<p>باستخدامك الموقع أو بتسجيل حساب، فأنت توافق على هذه الشروط وعلى سياسة الخصوصية. إذا لم توافق، فلا تستخدم الموقع. قد نطلب منك الموافقة مجددًا عند تغيير الشروط.</p>\n<h3>3. الحساب</h3>\n<ul>\n<li>يجب أن تكون المعلومات التي تدخلها صحيحة.</li>\n<li>أنت مسؤول عن حسابك وعن كل ما يُنشر منه.</li>\n<li>لا تشارك رمز الدخول مع أحد.</li>\n<li>يحق لنا إيقاف أي حساب يخالف الشروط.</li>\n</ul>\n<h3>4. نشر الإعلانات</h3>\n<ul>\n<li>انشر فقط عقارًا تملكه أو تملك تفويضًا بعرضه.</li>\n<li>اكتب بيانات صحيحة: السعر والمساحة والموقع والصور.</li>\n<li>لا تنشر إعلانًا مكرّرًا ولا إعلانًا وهميًا.</li>\n<li>يُراجَع كل إعلان قبل ظهوره. يحق لنا قبوله أو رفضه، وسنذكر سبب الرفض.</li>\n<li>يبقى الإعلان ظاهرًا مدة محددة (حاليًا 14 يومًا)، وبعدها يُخفى ويمكنك تجديده.</li>\n<li>عند تعديل إعلان منشور (العنوان أو الوصف أو السعر)، يعود للمراجعة من جديد.</li>\n</ul>\n<h3>5. ما هو ممنوع</h3>\n<ul>\n<li>المحتوى المخالف للقانون أو الآداب العامة.</li>\n<li>الاحتيال أو طلب أموال مقدمًا دون وجه حق.</li>\n<li>نشر بيانات شخص آخر أو صوره دون إذنه.</li>\n<li>الإساءة أو التحريض على الكراهية أو العنف.</li>\n<li>محاولة اختراق الموقع أو جمع بيانات المستخدمين آليًا.</li>\n</ul>\n<h3>6. الصور والفيديو</h3>\n<p>تبقى ملكية الصور والفيديو لصاحبها. بنشرها تمنح «سوق وناس» إذنًا بعرضها على الموقع لمدة ظهور الإعلان. تأكّد أنك تملك حق نشرها.</p>\n<h3>7. التعامل بين المستخدمين</h3>\n<p>التفاوض والدفع والاستلام يتمّان بينك وبين الطرف الآخر مباشرة. ننصحك بمعاينة العقار بنفسك والتحقق من الأوراق الرسمية، وألا تدفع قبل التأكد. لا نتحمل مسؤولية أي خسارة تنتج عن صفقة بين مستخدمين.</p>\n<h3>8. الرسوم</h3>\n<p>النشر مجاني حاليًا. قد نضيف خدمات مدفوعة لاحقًا، وسنُعلن ذلك قبل تطبيقه، ولن تُطبّق على إعلانات منشورة بدون إخبارك.</p>\n<h3>9. إخلاء المسؤولية</h3>\n<p>نبذل جهدنا لتعمل المنصة دون انقطاع، لكننا لا نضمن ذلك. المنصة مقدَّمة «كما هي».</p>\n<h3>10. التعديل</h3>\n<p>قد نعدّل هذه الشروط. تاريخ آخر تحديث مذكور أدناه، والاستمرار في الاستخدام يعني قبول التعديل.</p>\n<h3>11. القانون والتواصل</h3>\n<p>تخضع هذه الشروط للقوانين النافذة في [الجهة القانونية]. للتواصل: [البريد الإلكتروني].</p>"}, "privacy": {"t": "سياسة الخصوصية", "h": "<h3>1. البيانات التي نجمعها</h3>\n<ul>\n<li><b>بيانات الحساب:</b> الاسم والبريد الإلكتروني، ورقم الهاتف إن أضفته.</li>\n<li><b>بيانات الإعلان:</b> النص والسعر والموقع والصور والفيديو ورقم التواصل.</li>\n<li><b>بيانات تقنية:</b> عنوان IP ونوع الجهاز. نحتفظ بها لحماية الموقع من الإعلانات المزيفة، ولا تظهر لأحد غير فريق الإدارة المخوَّل.</li>\n<li><b>سجل الموافقة:</b> أي نسخة من الشروط وافقت عليها ومتى.</li>\n</ul>\n<h3>2. لماذا نستخدمها</h3>\n<p>لتشغيل الحساب، وعرض إعلانك، ومراجعة الإعلانات، ومنع الاحتيال وإساءة الاستخدام، وإرسال رمز التحقق، والتواصل معك بشأن إعلاناتك.</p>\n<h3>3. ما الذي يراه الآخرون</h3>\n<ul>\n<li>الزائر غير المسجل يرى الإعلان دون رقم الهاتف.</li>\n<li>المستخدم المسجل يرى رقم الهاتف في الإعلان.</li>\n<li>بريدك الإلكتروني وبياناتك التقنية لا تظهر لأي مستخدم آخر.</li>\n</ul>\n<h3>4. المشاركة مع جهات أخرى</h3>\n<p>لا نبيع بياناتك. نستخدم مزوّدي خدمات لتشغيل الموقع، مثل الاستضافة وتخزين البيانات وإرسال البريد. يعالجون البيانات لحسابنا فقط. قد تُخزَّن البيانات على خوادم خارج سوريا. قد نكشف بياناتٍ إذا ألزمنا القانون.</p>\n<h3>5. الاحتفاظ بالبيانات</h3>\n<p>نحتفظ ببيانات حسابك طالما حسابك قائم. عند حذف إعلان يُخفى أولًا، ثم قد يُحذف نهائيًا بعد مدة. يمكنك طلب حذف حسابك وبياناتك بمراسلتنا.</p>\n<h3>6. حقوقك</h3>\n<p>يمكنك طلب الاطلاع على بياناتك أو تصحيحها أو حذفها عبر [البريد الإلكتروني].</p>\n<h3>7. الأمان</h3>\n<p>نحمي البيانات بإجراءات تقنية، ولا نخزّن كلمات المرور بشكل مقروء. ومع ذلك لا يوجد نظام آمن بالكامل، فاختر كلمة مرور قوية.</p>\n<h3>8. ملفات تعريف الارتباط والتخزين المحلي</h3>\n<p>نستخدم تخزينًا بسيطًا في متصفحك لإبقائك مسجّلًا ولحفظ موافقتك على الشروط.</p>\n<h3>9. الأطفال</h3>\n<p>الموقع غير موجَّه لمن هم دون 18 عامًا.</p>\n<h3>10. التواصل</h3>\n<p>لأي استفسار: [البريد الإلكتروني].</p>\n<p>آخر تحديث: [التاريخ] — النسخة: draft-1</p>"}};
-function renderLegal(k){const x=LEGAL[k];$('#main').innerHTML=`<div class="in"><div class="page legal"><div class="notice">هذه نسخة مبدئية ما زالت قيد المراجعة القانونية.</div><h1>${x.t}</h1>${x.h}<p><a class="btn ghost" href="#home">العودة إلى الإعلانات</a></p></div></div>`}
+function renderLegal(k){const x=LEGAL[k];$('#main').innerHTML=`<div class="in"><div class="page legal"><div class="notice">هذا نص مبدئي، وسنراجعه قانونيًا قبل الإطلاق.</div><h1>${x.t}</h1>${x.h}<p><a class="btn ghost" href="#home">الرجوع إلى الإعلانات</a></p></div></div>`}
 function openLogin(mode,msg){
   const L=S.login;if(mode)L.mode=mode;if(msg!==undefined)L.msg=msg;
   const m=L.mode;
   const title=m==='up'?'إنشاء حساب':m==='code'?'أدخل رمز التحقق':m==='forgot'?'استعادة كلمة المرور':m==='newpw'?'كلمة مرور جديدة':'تسجيل الدخول';
   let body='';
-  if(m==='code')body=`<p class="hint" style="margin:0 0 10px">أرسلنا رمزًا مكوّنًا من 6 أرقام إلى <b dir="ltr">${esc(L.email)}</b>. اكتبه هنا، أو اضغط الرابط الموجود في الرسالة.</p><form id="cf" class="stack"><input class="inp" id="l-code" inputmode="numeric" autocomplete="one-time-code" maxlength="8" dir="ltr" placeholder="123456" aria-label="رمز التحقق"><button class="btn" type="submit">تأكيد</button><button type="button" class="btn ghost sm" data-act="resend">إعادة إرسال الرمز</button></form>`;
+  if(m==='code')body=`<p class="hint" style="margin:0 0 10px">أرسلنا رمزًا من 6 أرقام إلى <b dir="ltr">${esc(L.email)}</b>. اكتبه هنا، أو اضغط الرابط الموجود في الرسالة.</p><form id="cf" class="stack"><input class="inp" id="l-code" inputmode="numeric" autocomplete="one-time-code" maxlength="8" dir="ltr" placeholder="123456" aria-label="رمز التحقق"><button class="btn" type="submit">تأكيد</button><button type="button" class="btn ghost sm" data-act="resend">إعادة إرسال الرمز</button></form>`;
   else if(m==='forgot')body=`<p class="hint" style="margin:0 0 10px">اكتب بريدك الإلكتروني وسنرسل لك رابطًا لتغيير كلمة المرور.</p><form id="ff" class="stack"><input class="inp" id="l-email" type="email" dir="ltr" autocomplete="email" placeholder="name@example.com" aria-label="البريد الإلكتروني" value="${esc(L.email)}"><button class="btn" type="submit">إرسال الرابط</button><button type="button" class="btn ghost sm" data-mode="in">رجوع</button></form>`;
   else if(m==='newpw')body=`<form id="pf" class="stack"><input class="inp" id="l-pass" type="password" autocomplete="new-password" placeholder="كلمة المرور الجديدة (8 أحرف على الأقل)" aria-label="كلمة المرور الجديدة"><button class="btn" type="submit">حفظ</button></form>`;
   else body=`${GOOGLE_ON?`<button class="btn ghost" data-act="google" style="width:100%">الدخول بحساب Google</button><div class="hint" style="text-align:center;margin:10px 0">أو بالبريد الإلكتروني</div>`:''}
@@ -670,20 +670,20 @@ function openLogin(mode,msg){
 }
 const closeOv=()=>{$('#ov').innerHTML='';S.login.msg=''};
 async function doLogin(){const em=$('#l-email').value.trim(),pw=$('#l-pass').value,nm=($('#l-name')||{}).value;S.login.email=em;
-  if(!/^\S+@\S+\.\S+$/.test(em))return openLogin(null,'اكتب بريدًا إلكترونيًا صحيحًا.');
+  if(!/^\S+@\S+\.\S+$/.test(em))return openLogin(null,'اكتب بريدك الإلكتروني بشكل صحيح.');
   if(pw.length<8)return openLogin(null,'كلمة المرور يجب ألا تقل عن 8 أحرف.');
   const up=S.login.mode==='up';if(up&&!(nm||'').trim())return openLogin(null,'اكتب اسمك.');
   try{
     if(up){const {data,error}=await sb.auth.signUp({email:em,password:pw,options:{data:{full_name:nm.trim()},emailRedirectTo:location.origin+location.pathname}});if(error)throw error;
       if(!data.session)return openLogin('code','');closeOv();toast('تم إنشاء حسابك.')}
-    else{const {error}=await sb.auth.signInWithPassword({email:em,password:pw});if(error){if(/not confirmed/i.test(error.message)){await sb.auth.resend({type:'signup',email:em});return openLogin('code','بريدك لم يُفعَّل بعد. أرسلنا رمزًا جديدًا.')}throw error}closeOv();toast('تم تسجيل الدخول.')}
+    else{const {error}=await sb.auth.signInWithPassword({email:em,password:pw});if(error){if(/not confirmed/i.test(error.message)){await sb.auth.resend({type:'signup',email:em});return openLogin('code','لم تُفعّل بريدك بعد. أرسلنا لك رمزًا جديدًا.')}throw error}closeOv();toast('تم تسجيل الدخول.')}
   }catch(e){openLogin(null,errMsg(e))}}
 async function doCode(){const t=$('#l-code').value.trim();if(!t)return;
   const {error}=await sb.auth.verifyOtp({email:S.login.email,token:t,type:'signup'});
   if(error)return openLogin(null,errMsg(error));closeOv();toast('تم تفعيل حسابك.')}
 async function doForgot(){const em=$('#l-email').value.trim();S.login.email=em;
   const {error}=await sb.auth.resetPasswordForEmail(em,{redirectTo:location.origin+location.pathname});
-  if(error)return openLogin(null,errMsg(error));openLogin('in','إن كان البريد مسجّلًا لدينا، فقد أرسلنا إليه رابط استعادة كلمة المرور.')}
+  if(error)return openLogin(null,errMsg(error));openLogin('in','إذا كان البريد مسجّلًا عندنا، فقد أرسلنا إليه رابط تغيير كلمة المرور.')}
 async function doNewPw(){const pw=$('#l-pass').value;if(pw.length<8)return openLogin(null,'كلمة المرور يجب ألا تقل عن 8 أحرف.');
   const {error}=await sb.auth.updateUser({password:pw});if(error)return openLogin(null,errMsg(error));closeOv();toast('تم تغيير كلمة المرور.')}
 async function setUser(session){
@@ -710,7 +710,7 @@ function paint(r){
   else if(r.n==='edit'){const l=S.oneId===r.id?S.one:null;if(!S.user)renderAdd(null);else if(!S.loadedOne)$('#main').innerHTML=`<div class="in page"><h1>جارٍ التحميل…</h1></div>`;else if(!l||l.owner!==S.user.id)$('#main').innerHTML=`<div class="in page"><h1>لا يمكنك تعديل هذا الإعلان</h1><a class="btn" href="#mine">إعلاناتي</a></div>`;else renderAdd(l)}
   else if(r.n==='add')renderAdd();else if(r.n==='mine')renderMine();else if(r.n==='admin')renderAdmin();
   else if(r.n==='terms'||r.n==='privacy')renderLegal(r.n);
-  else if(r.n==='sponsor')$('#main').innerHTML=`<div class="in"><div class="page"><h1>Sponsor</h1><p class="hint" style="font-size:15px">هذه المساحة مخصصة للشركة الراعية لموقع سوق وناس. ستظهر هنا معلومات الراعي قريبًا.</p><a class="btn ghost" href="#home">العودة إلى الإعلانات</a></div></div>`;else renderHome();
+  else if(r.n==='sponsor')$('#main').innerHTML=`<div class="in"><div class="page"><h1>Sponsor</h1><p class="hint" style="font-size:15px">هذه المساحة للشركة الراعية لسوق وناس. سنضع هنا معلومات الراعي قريبًا.</p><a class="btn ghost" href="#home">الرجوع إلى الإعلانات</a></div></div>`;else renderHome();
   const key=location.hash;if(key!==last){window.scrollTo(0,0);last=key}
   const sl=$('#slides');if(sl)sl.addEventListener('scroll',()=>{const i=Math.round(Math.abs(sl.scrollLeft)/sl.clientWidth)+1;$('#gc').textContent=`${i} / ${sl.children.length}`},{passive:true});
 }
