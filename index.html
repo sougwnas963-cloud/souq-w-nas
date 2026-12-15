@@ -198,6 +198,33 @@ footer p{margin:4px 0;color:var(--ink2);font-size:14px}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 
+
+.ad-tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:14px 0 6px}
+.ad-tile{display:flex;flex-direction:column;gap:2px;text-align:start;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px 14px;cursor:pointer;font:inherit;color:var(--ink);border-inline-start:4px solid var(--line)}
+.ad-tile b{font-size:26px;line-height:1.1}.ad-tile span{font-size:13px;color:var(--ink2)}
+.ad-tile.warn{border-inline-start-color:#D8A93A}.ad-tile.ok{border-inline-start-color:#1E5B45}.ad-tile.bad{border-inline-start-color:#B3402F}.ad-tile:hover{background:var(--surface2)}
+.ad-tabs{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;border-bottom:1px solid var(--line);margin:14px 0 14px}
+.ad-tabs button{background:none;border:0;border-bottom:3px solid transparent;padding:10px 14px;font:600 15px var(--f-body);color:var(--ink2);cursor:pointer;white-space:nowrap;margin-bottom:-1px}
+.ad-tabs button[aria-selected=true]{color:var(--primary);border-bottom-color:var(--citron)}
+.ad-tabs i{font-style:normal;background:#B3402F;color:#fff;border-radius:999px;padding:0 7px;font-size:12px;margin-inline-start:6px}
+.ad-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}
+.ad-bar .inp{width:auto;min-width:0;flex:1 1 200px;max-width:300px}.ad-bar select.inp{flex:0 1 auto;max-width:170px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.seg button{background:var(--surface);border:0;padding:7px 14px;font:inherit;cursor:pointer;color:var(--ink)}.seg button+button{border-inline-start:1px solid var(--line)}
+.seg button[aria-pressed=true]{background:var(--primary);color:var(--on-primary)}
+.ad-list{display:flex;flex-direction:column;gap:8px}
+.ad-row{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.ad-row:has(.ad-main:first-child){grid-template-columns:minmax(0,1fr) auto}
+.ad-th{width:76px;height:60px;border-radius:8px;overflow:hidden}.ad-th img,.ad-th svg{width:100%;height:100%;object-fit:cover;display:block}
+.ad-t{font-weight:700;font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ad-t a{color:var(--ink);text-decoration:none}.ad-t a:hover{text-decoration:underline}
+.ad-n{font-size:13px;color:var(--ink2);margin-top:2px}
+.ad-m{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center;font-size:13px;color:var(--ink2);margin-top:4px}.ad-m b{color:var(--link)}
+.ad-act{display:flex;flex-direction:column;align-items:flex-end;gap:8px}.ad-btns{display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end}
+.ad-rv{display:flex;align-items:center;gap:6px;font-size:13px;cursor:pointer}
+.btn.ok{background:var(--primary);color:var(--on-primary)}
+.ad-sec{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:4px 18px 18px;margin-bottom:14px}.ad-sec h2{font-size:17px;margin:14px 0 10px}
+.ad-det summary{cursor:pointer;font-weight:700;padding:14px 0;list-style:none}.ad-det summary::-webkit-details-marker{display:none}
+@media (max-width:700px){.ad-tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.ad-row{grid-template-columns:auto minmax(0,1fr)}.ad-row:has(.ad-main:first-child){grid-template-columns:minmax(0,1fr)}.ad-act{grid-column:1/-1;flex-direction:row;justify-content:space-between;align-items:center;flex-wrap:wrap}.ad-t{white-space:normal}}
 @media (max-width:640px){.top .row{flex-wrap:nowrap;gap:8px}.brand b{font-size:21px;white-space:nowrap}.top .btn{white-space:nowrap;padding-inline:9px;font-size:13px}.top .btn.ghost.sm{padding-inline:8px}.top .row{min-width:0}.brand{min-width:0}}
 .pm{position:relative}.avt{width:42px;height:42px;border-radius:50%;border:2px solid var(--citron);background:var(--primary);color:var(--on-primary);font:700 18px var(--f-body);cursor:pointer;display:grid;place-items:center;padding:0}
 .avt:hover{background:var(--primary-h)}
@@ -613,37 +640,33 @@ const mb=n=>(n/1048576).toFixed(n>1e8?0:1);
 function bar(used,max,label){const p=Math.min(100,used/max*100);return `<div class="sw" style="display:block"><div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap"><b>${label}</b><span class="hint">${mb(used)} من ${mb(max)} ميغابايت (${p.toFixed(1)}%)</span></div><div style="height:10px;border-radius:6px;background:var(--surface2);margin-top:8px;overflow:hidden"><div style="height:100%;width:${p}%;background:${p>80?'var(--bad)':'var(--primary)'}"></div></div></div>`}
 async function fetchReports(){S.rpt=await q(sb.from('reports').select('id,listing_id,reason,note,status,created_at').order('created_at',{ascending:false}).limit(200))}
 function adminReports(){
-  const f=S.rf||(S.rf='open'),L=(S.rpt||[]).filter(r=>f==='all'||r.status===f);
-  return `<div class="mtabs" style="margin-top:14px">${[['open','مفتوحة'],['done','تمت معالجتها'],['all','الكل']].map(([k,n])=>`<button class="chip" data-rf="${k}" aria-pressed="${f===k}">${n}</button>`).join('')}</div>
-${S.rpt==null?`<div class="empty"><h3>جارٍ التحميل…</h3></div>`:L.length?L.map(r=>`<div class="row2" style="grid-template-columns:1fr auto"><div><h3><a href="#listing-${r.listing_id}" style="color:var(--ink)" dir="ltr">${CODE(r.listing_id)}</a> · ${esc(r.reason)}</h3>${r.note?`<p class="hint" style="margin:4px 0">${esc(r.note)}</p>`:''}<div class="meta"><span class="pill ${r.status==='open'?'warn':'ok'}">${r.status==='open'?'مفتوح':'تمت المعالجة'}</span><span>${new Date(r.created_at).toLocaleString('ar-SY')}</span></div></div><div class="acts"><a class="btn sm ghost" href="#listing-${r.listing_id}">فتح الإعلان</a>${r.status==='open'?B('repdone',r.id,'تمت المعالجة',''):B('repopen',r.id,'إعادة فتح')}</div></div>`).join(''):`<div class="empty"><h3>لا توجد بلاغات</h3><p>ستظهر هنا البلاغات التي يرسلها الزوار.</p></div>`}`}
+  const f=S.rf||(S.rf='open'),L=(S.rpt||[]).filter(r=>f==='all'||r.status===f),n=(S.rpt||[]).filter(r=>r.status==='open').length;
+  return `<div class="ad-bar"><div class="seg" role="group" aria-label="تصفية البلاغات">${[['open','مفتوحة'+(n?` (${n})`:'')],['done','تمت معالجتها'],['all','الكل']].map(([k,t])=>`<button data-rf="${k}" aria-pressed="${f===k}">${t}</button>`).join('')}</div></div>
+${S.rpt==null?`<div class="empty"><h3>جارٍ التحميل…</h3></div>`:L.length?`<div class="ad-list">${L.map(r=>`<div class="ad-row"><div class="ad-main"><div class="ad-t"><a href="#listing-${r.listing_id}" dir="ltr">${CODE(r.listing_id)}</a> · ${esc(r.reason)}</div>${r.note?`<div class="ad-n">${esc(r.note)}</div>`:''}<div class="ad-m"><span class="pill ${r.status==='open'?'warn':'ok'}">${r.status==='open'?'مفتوح':'تمت المعالجة'}</span><span>${new Date(r.created_at).toLocaleString('ar-SY')}</span></div></div><div class="ad-act"><a class="btn sm ghost" href="#listing-${r.listing_id}">فتح الإعلان</a>${r.status==='open'?B('repdone',r.id,'تمت المعالجة',''):B('repopen',r.id,'إعادة فتح')}</div></div>`).join('')}</div>`:`<div class="empty"><h3>لا توجد بلاغات</h3><p>ستظهر هنا البلاغات التي يرسلها الزوار.</p></div>`}`}
 async function fetchUsers(){const d=await q(sb.rpc('admin_list_users'));S.users=d}
 async function fetchUsage(){const a=await q(sb.rpc('storage_usage'));S.usage={bytes:+a[0].bytes,files:+a[0].files};try{S.usage.db=+(await q(sb.rpc('db_usage')))}catch(_){S.usage.db=null}}
 function adminListings(){
-  const c=S.counts;S.af=S.af||{st:'all',rv:'all',q:''};
-  return `<div class="meta"><span class="pill warn">قيد المراجعة: ${S.pend.length}</span><span class="pill ok">منشورة: ${c.published??'…'}</span><span class="pill mut">منتهية: ${c.expired??'…'}</span><span class="pill bad">مرفوضة: ${c.rejected??'…'}</span></div>
-<form id="af" class="rsn" style="margin-top:18px" role="search"><input class="inp" id="aq" type="search" dir="ltr" style="max-width:260px" placeholder="SW-12" aria-label="البحث برقم الإعلان" value="${esc(S.af.q)}"><button class="btn sm" type="submit">${ic('search')} بحث</button>${S.af.q?`<button class="btn sm ghost" type="button" data-af="q:">مسح</button>`:''}</form>
-<div class="mtabs" style="margin-top:10px">${[['all','الكل'],['pending','قيد المراجعة'],['published','منشورة'],['rejected','مرفوضة'],['expired','منتهية']].map(([k,n])=>`<button class="chip" data-af="st:${k}" aria-pressed="${S.af.st===k}">${n}</button>`).join('')}</div>
-<div class="mtabs" style="margin-top:6px">${[['all','كل الإعلانات'],['no','لم تُراجع'],['yes','تمت مراجعتها']].map(([k,n])=>`<button class="chip" data-af="rv:${k}" aria-pressed="${S.af.rv===k}">${n}</button>`).join('')}</div>
-${!S.loadedAdmin||S.adm==null?`<div class="empty"><h3>جارٍ التحميل…</h3></div>`:S.adm.length?S.adm.map(l=>{const ex=`<div class="meta"><span class="pill mut" dir="ltr">${CODE(l.id)}</span><span class="pill ${STAT[l.st][1]}">${STAT[l.st][0]}</span><span>${esc(l.who)}</span><span dir="ltr">${esc(l.phone||'')}</span><span>${l.ph} صور</span><span>${ago(l.age)}</span></div><label class="chk" style="margin:8px 0 0"><input type="checkbox" data-rv="${l.id}" ${l.rev?'checked':''}><span>تمت مراجعته</span></label>`;
-  let a='';
-  if(l.st==='pending')a=B('approve',l.id,'موافقة','')+B('rej',l.id,'رفض','bad');
-  else if(l.st==='published')a=B('unpub',l.id,'إيقاف النشر','')+B('rej',l.id,'رفض','bad');
-  else a=B('repubA',l.id,'إعادة نشر','');
-  if(S.rej===l.id)a=`<div class="rsn"><select class="inp" id="rsn" aria-label="سبب الرفض" style="width:auto">${REASONS.map(r=>`<option>${r}</option>`).join('')}</select>${B('rejyes',l.id,'تأكيد الرفض','bad')}${B('rejno',l.id,'إلغاء')}</div>`;
-  return rowH(l,a,ex)}).join(''):`<div class="empty"><h3>لا توجد إعلانات</h3><p>غيّر الفلتر أو ابحث برقم آخر.</p></div>`}
-<div class="sech" style="margin-top:22px"><h2>آخر العمليات</h2></div>
-<ul class="log">${S.log.length?S.log.map(x=>`<li>${esc(x.who)}: ${esc(ACT[x.action]||x.action)} رقم ${esc(x.id)}${x.reason?` (${esc(x.reason)})`:''} · ${new Date(x.at).toLocaleString('ar-SY')}</li>`).join(''):'<li>لا توجد عمليات بعد.</li>'}</ul>`;
-}
-function permBoxes(sel,pre){return Object.entries(PERM_L).map(([k,t])=>`<label class="chk" style="margin:6px 0"><input type="checkbox" data-pm="${pre}" value="${k}" ${sel.includes(k)?'checked':''}><span>${t}</span></label>`).join('')}
+  S.af=S.af||{st:'all',rv:'all',q:''};
+  const sel=(k,o)=>`<select class="inp" data-afsel="${k}" aria-label="${o[0]}">${o[1].map(([v,t])=>`<option value="${v}"${S.af[k]===v?' selected':''}>${t}</option>`).join('')}</select>`;
+  const rowA=l=>{let a='';
+    if(l.st==='pending')a=B('approve',l.id,'موافقة','ok')+B('rej',l.id,'رفض','bad');
+    else if(l.st==='published')a=B('unpub',l.id,'إيقاف النشر','')+B('rej',l.id,'رفض','bad');
+    else a=B('repubA',l.id,'إعادة نشر','ok');
+    if(S.rej===l.id)a=`<select class="inp" id="rsn" aria-label="سبب الرفض">${REASONS.map(r=>`<option>${r}</option>`).join('')}</select>${B('rejyes',l.id,'تأكيد الرفض','bad')}${B('rejno',l.id,'إلغاء')}`;
+    return a};
+  return `<form id="af" class="ad-bar" role="search"><input class="inp" id="aq" type="search" dir="ltr" placeholder="ابحث برقم الإعلان: SW-12" aria-label="البحث برقم الإعلان" value="${esc(S.af.q)}"><button class="btn sm" type="submit">${ic('search')} بحث</button>${S.af.q?`<button class="btn sm ghost" type="button" data-af="q:">مسح</button>`:''}
+${sel('st',['الحالة',[['all','كل الحالات'],['pending','قيد المراجعة'],['published','منشورة'],['rejected','مرفوضة'],['expired','منتهية']]])}${sel('rv',['المراجعة',[['all','المراجعة: الكل'],['no','لم تُراجع'],['yes','تمت مراجعتها']]])}</form>
+${!S.loadedAdmin||S.adm==null?`<div class="empty"><h3>جارٍ التحميل…</h3></div>`:S.adm.length?`<div class="ad-list">${S.adm.map(l=>`<div class="ad-row"><div class="ad-th">${media(l)}</div><div class="ad-main"><div class="ad-t"><a href="#listing-${l.id}">${esc(l.title)}</a></div><div class="ad-m"><span class="pill mut" dir="ltr">${CODE(l.id)}</span><span class="pill ${STAT[l.st][1]}">${STAT[l.st][0]}</span><b>${fmt(l.price)} ${CUR[l.cur]}${l.per?' / '+PER[l.per]:''}</b><span>${PN[l.prov]}</span></div><div class="ad-m"><span>${esc(l.who)}</span><span dir="ltr">${esc(l.phone||'')}</span><span>${l.ph} صور</span><span>${ago(l.age)}</span></div></div><div class="ad-act"><label class="ad-rv"><input type="checkbox" data-rv="${l.id}" ${l.rev?'checked':''}><span>تمت مراجعته</span></label><div class="ad-btns">${rowA(l)}</div></div></div>`).join('')}</div>`:`<div class="empty"><h3>لا توجد إعلانات</h3><p>غيّر الفلتر أو ابحث برقم آخر.</p></div>`}
+`}
 function adminUsers(){
   if(S.user.role!=='admin')return `<div class="empty"><h3>هذا القسم للمدير فقط</h3></div>`;
   if(!S.users)return `<div class="empty"><h3>جارٍ التحميل…</h3></div>`;
   const nf=S.newStaff||{};
-  return `<div class="sect"><h2>إضافة موظف</h2><p class="hint">أنشئ حسابًا للموظف واختر ما يسمح له به فقط. بعد أن يدخل الموظف يغيّر كلمة المرور بنفسه، ولا يستطيع أحد أن يراها.</p>
+  return `<details class="sect ad-det"${nf.done?' open':''}><summary>+ إضافة موظف جديد</summary><p class="hint">أنشئ حسابًا للموظف واختر ما يسمح له به فقط. بعد أن يدخل الموظف يغيّر كلمة المرور بنفسه، ولا يستطيع أحد أن يراها.</p>
 <form id="sf2"><div class="fg">${fld('s-name','الاسم *','<input class="inp" id="s-name" autocomplete="off">')}${fld('s-email','البريد الإلكتروني *','<input class="inp" id="s-email" type="email" dir="ltr" autocomplete="off">')}
 ${fld('s-pass','كلمة المرور المؤقتة * (10 أحرف على الأقل)','<input class="inp" id="s-pass" dir="ltr" autocomplete="off">')}<div class="fld"><span class="lbl">&nbsp;</span><button type="button" class="btn ghost" data-act="genpw">اقتراح كلمة مرور</button></div></div>
 <div class="lbl">الصلاحيات</div>${permBoxes([],'new')}
-<div style="margin-top:12px"><button class="btn" type="submit" id="sBtn">إنشاء الحساب</button></div></form>${nf.done?`<div class="notice">تم إنشاء حساب ${esc(nf.done)}. سلّم كلمة المرور للموظف الآن، فلن تظهر مرة أخرى.</div>`:''}</div>
+<div style="margin-top:12px"><button class="btn" type="submit" id="sBtn">إنشاء الحساب</button></div></form>${nf.done?`<div class="notice">تم إنشاء حساب ${esc(nf.done)}. سلّم كلمة المرور للموظف الآن، فلن تظهر مرة أخرى.</div>`:''}</details>
 <div class="sech" style="margin-top:22px"><h2>كل المستخدمين (${S.users.length})</h2></div>
 ${S.users.map(u=>{const isStaff=u.role==='staff',me=u.id===S.user.id,rl={admin:['مدير','ok'],staff:['موظف','warn'],user:['مستخدم','mut']}[u.role];
  return `<div class="sect" style="margin-top:10px"><div class="meta" style="margin:0"><b style="color:var(--ink)">${esc(u.full_name||'بدون اسم')}</b><span class="pill ${rl[1]}">${rl[0]}</span>${u.is_active?'':'<span class="pill bad">موقوف</span>'}<span dir="ltr">${esc(u.email||'')}</span></div>
@@ -655,17 +678,21 @@ ${S.pwFor===u.id?`<form class="rsn" data-pwform="${u.id}"><input class="inp" id=
 function adminSettings(){
   if(!S.usage)return `<div class="empty"><h3>جارٍ التحميل…</h3></div>`;
   const U=S.usage,num=(k,l,v,mn,mx)=>`<div class="fld"><label for="st-${k}">${l}</label><div class="rsn" style="margin:0"><input class="inp" id="st-${k}" type="number" min="${mn}" max="${mx}" value="${v}" style="max-width:120px"><button class="btn sm" data-act="saveset" data-id="${k}">حفظ</button></div></div>`;
-  return `<div class="sw"><div><b>النشر التلقائي</b><div class="hint">عند التشغيل، تظهر الإعلانات الجديدة فورًا دون مراجعة. الوضع الحالي: ${LIM.auto?'يعمل':'متوقف'}.</div></div><input type="checkbox" id="autoSw" role="switch" aria-label="النشر التلقائي" ${LIM.auto?'checked':''}></div>
-<div class="sect"><h2>حدود الإعلانات</h2><div class="fg">${num('listing_days','مدة ظهور الإعلان (بالأيام)',LIM.days,1,90)}${num('max_photos','أكبر عدد للصور',LIM.photos,1,30)}${num('max_videos','أكبر عدد لمقاطع الفيديو',LIM.videos,0,10)}${num('max_video_seconds','أطول مدة للمقطع (بالثواني)',LIM.secs,5,300)}</div></div>
-<div class="sech" style="margin-top:22px"><h2>المساحة المستخدمة</h2></div>
+  return `<div class="ad-sec"><h2>النشر</h2><div class="sw"><div><b>النشر التلقائي</b><div class="hint">عند التشغيل، تظهر الإعلانات الجديدة فورًا دون مراجعة. الوضع الحالي: ${LIM.auto?'يعمل':'متوقف'}.</div></div><input type="checkbox" id="autoSw" role="switch" aria-label="النشر التلقائي" ${LIM.auto?'checked':''}></div></div>
+<div class="ad-sec"><h2>حدود الإعلانات</h2><div class="fg">${num('listing_days','مدة ظهور الإعلان (بالأيام)',LIM.days,1,90)}${num('max_photos','أكبر عدد للصور',LIM.photos,1,30)}${num('max_videos','أكبر عدد لمقاطع الفيديو',LIM.videos,0,10)}${num('max_video_seconds','أطول مدة للمقطع (بالثواني)',LIM.secs,5,300)}</div></div>
+<div class="ad-sec"><h2>المساحة المستخدمة</h2>
 ${bar(U.bytes,1073741824,`الصور والفيديو (${U.files} ملفًا)`)}${U.db!=null?bar(U.db,524288000,'قاعدة البيانات'):''}
-<p class="hint">الخطة المجانية تتسع لـ 1 غيغابايت من الملفات و500 ميغابايت من البيانات. عند اقتراب الامتلاء أخبرني قبل أن يتوقف النشر.</p>
-<div class="sech" style="margin-top:22px"><h2>نسخة احتياطية</h2></div><p class="hint">الخطة المجانية لا تحفظ نسخًا احتياطية تلقائيًا. نزّل نسخة من كل الإعلانات والمستخدمين كل أسبوع.</p><button class="btn" data-act="backup">تنزيل نسخة احتياطية</button>`;
+<p class="hint">الخطة المجانية تتسع لـ 1 غيغابايت من الملفات و500 ميغابايت من البيانات. عند اقتراب الامتلاء أخبرني قبل أن يتوقف النشر.</p></div>
+<div class="ad-sec"><h2>نسخة احتياطية</h2><p class="hint">الخطة المجانية لا تحفظ نسخًا احتياطية تلقائيًا. نزّل نسخة من كل الإعلانات والمستخدمين كل أسبوع.</p><button class="btn" data-act="backup">تنزيل نسخة احتياطية</button></div>`;
 }
 function renderAdmin(){
   if(!S.user||!S.user.staff){$('#main').innerHTML=gate('لوحة الإدارة','هذه الصفحة للمديرين وفريق العمل فقط.');return}
-  const T=[['list','الإعلانات'],['rep','البلاغات'+((S.rpt||[]).filter(r=>r.status==='open').length?` (${S.rpt.filter(r=>r.status==='open').length})`:'')],['users','المستخدمون والفريق'],['set','الإعدادات والمساحة']],t=S.atab||'list';
-  $('#main').innerHTML=`<div class="in"><div class="page"><h1>لوحة الإدارة</h1><div class="mtabs" role="tablist">${T.map(([k,n])=>`<button class="chip" data-atab="${k}" aria-pressed="${t===k}">${n}</button>`).join('')}</div>${t==='rep'?adminReports():t==='users'?adminUsers():t==='set'?adminSettings():adminListings()}</div></div>`;
+  const c=S.counts||{},nOpen=(S.rpt||[]).filter(r=>r.status==='open').length,isAdm=S.user.role==='admin',t=S.atab||'list';
+  const T=[['list','الإعلانات',S.pend.length||0],['rep','البلاغات',nOpen]];if(isAdm)T.push(['users','الفريق والمستخدمون',0]);if(isAdm)T.push(['set','الإعدادات',0]);
+  const tile=(n,lbl,cls,go)=>`<button class="ad-tile ${cls}" data-go="${go}"><b>${n}</b><span>${lbl}</span></button>`;
+  $('#main').innerHTML=`<div class="in"><div class="page"><h1>لوحة الإدارة</h1>
+<div class="ad-tiles">${tile(S.pend.length,'تنتظر المراجعة','warn','pending')}${tile(c.published??'…','منشورة','ok','published')}${tile(nOpen,'بلاغات مفتوحة',nOpen?'bad':'mut','rep')}${tile(c.expired??'…','منتهية','mut','expired')}</div>
+<div class="ad-tabs" role="tablist">${T.map(([k,n,b])=>`<button role="tab" data-atab="${k}" aria-selected="${t===k}">${n}${b?`<i>${b}</i>`:''}</button>`).join('')}</div>${t==='rep'?adminReports():t==='users'&&isAdm?adminUsers():t==='set'&&isAdm?adminSettings():adminListings()}</div></div>`;
 }
 async function adminTab(t){S.atab=t;renderAdmin();
   try{if(t==='rep'){await fetchReports();renderAdmin()}
@@ -809,6 +836,7 @@ document.addEventListener('click',e=>{
     (has?sb.from('favorites').delete().eq('user_id',S.user.id).eq('listing_id',id):sb.from('favorites').insert({user_id:S.user.id,listing_id:id})).then(r=>{if(r.error){has?S.favs.add(id):S.favs.delete(id);$$(`[data-fav="${id}"]`).forEach(b=>b.setAttribute('aria-pressed',S.favs.has(id)));toast(errMsg(r.error))}});
     toast(has?'أُزيل الإعلان من المفضلة.':'أُضيف الإعلان إلى المفضلة.');return}
   if(el=c('[data-atab]')){adminTab(el.dataset.atab);return}
+  if(el=c('[data-go]')){const g=el.dataset.go;if(g==='rep'){adminTab('rep')}else{S.af.st=g;S.af.rv='all';S.af.q='';S.adm=null;S.atab='list';renderAdmin();fetchAdmin().then(renderAdmin).catch(x=>toast(errMsg(x)))}return}
   if(el=c('[data-rf]')){S.rf=el.dataset.rf;renderAdmin();return}
   if(el=c('[data-af]')){const [k,v]=el.dataset.af.split(':');S.af[k]=v;S.adm=null;renderAdmin();fetchAdmin().then(renderAdmin).catch(x=>toast(errMsg(x)));return}
   if(el=c('[data-tab]')){S.tab=el.dataset.tab;renderMine();return}
@@ -839,6 +867,7 @@ document.addEventListener('change',e=>{const t=e.target;
   else if(t.id==='f-type'||t.id==='f-prop')toggleType();
   else if(t.id==='f-photos'){addPhotos([...t.files]);t.value=''}
   else if(t.id==='f-videos'){addVideos([...t.files]);t.value=''}
+  else if(t.dataset&&t.dataset.afsel){S.af[t.dataset.afsel]=t.value;S.adm=null;renderAdmin();fetchAdmin().then(renderAdmin).catch(x=>toast(errMsg(x)))}
   else if(t.dataset&&t.dataset.rv){const id=+t.dataset.rv,on=t.checked,l=(S.adm||[]).find(x=>x.id===id);sb.rpc('set_reviewed',{p_id:id,p_val:on}).then(r=>{if(r.error){t.checked=!on;toast(errMsg(r.error))}else{if(l)l.rev=on;toast(on?'تم تعليم الإعلان كمُراجَع.':'أُزيلت علامة المراجعة.')}})}
   else if(t.id==='autoSw'){const on=t.checked;sb.rpc('admin_set_setting',{p_key:'auto_publish',p_value:on}).then(r=>{if(r.error){t.checked=!on;toast('ليس لديك صلاحية تغيير هذا الإعداد.')}else{LIM.auto=on;toast(on?'تم تشغيل النشر التلقائي.':'تم إيقاف النشر التلقائي.');renderAdmin()}})}
 });
